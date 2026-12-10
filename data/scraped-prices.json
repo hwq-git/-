@@ -1,8 +1,8 @@
 {
   "version": "3.0.0",
-  "scraped_at": "2026-12-10T02:47:11.557247+00:00",
+  "scraped_at": "2026-12-10T19:29:59.118947+00:00",
   "total_categories": 30,
-  "total_raw": 2112,
+  "total_raw": 2168,
   "success_sites": 3,
   "total_sites": 10,
   "data_source": "真实22+推导3+模拟5",
@@ -18,7 +18,7 @@
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556682+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118499+00:00",
       "region": "四川绵阳"
     },
     {
@@ -32,21 +32,21 @@
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556419+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118278+00:00",
       "region": "四川绵阳"
     },
     {
       "category_id": "metal_copper",
       "name": "废铜",
-      "buy_price": 71763,
-      "sell_price": 74722,
-      "raw_avg_price": 73982,
+      "buy_price": 70769,
+      "sell_price": 73688,
+      "raw_avg_price": 72958,
       "sample_count": 294,
       "sources": [
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556464+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118315+00:00",
       "region": "四川绵阳"
     },
     {
@@ -60,63 +60,63 @@
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556584+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118415+00:00",
       "region": "四川绵阳"
     },
     {
       "category_id": "metal_lead",
       "name": "废铅",
-      "buy_price": 13335,
-      "sell_price": 13885,
-      "raw_avg_price": 13735,
+      "buy_price": 13426,
+      "sell_price": 13980,
+      "raw_avg_price": 13829,
       "sample_count": 48,
       "sources": [
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556594+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118423+00:00",
       "region": "四川绵阳"
     },
     {
       "category_id": "metal_steel",
       "name": "不锈钢",
-      "buy_price": 8891,
-      "sell_price": 9257,
-      "raw_avg_price": 9165,
+      "buy_price": 8981,
+      "sell_price": 9351,
+      "raw_avg_price": 9259,
       "sample_count": 65,
       "sources": [
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556610+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118436+00:00",
       "region": "四川绵阳"
     },
     {
       "category_id": "metal_tin",
       "name": "废锡",
-      "buy_price": 265127,
-      "sell_price": 276060,
-      "raw_avg_price": 272327,
+      "buy_price": 264045,
+      "sell_price": 274933,
+      "raw_avg_price": 269677,
       "sample_count": 38,
       "sources": [
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556600+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118428+00:00",
       "region": "四川绵阳"
     },
     {
       "category_id": "metal_zinc",
       "name": "废锌",
-      "buy_price": 20552,
-      "sell_price": 21399,
-      "raw_avg_price": 21174,
+      "buy_price": 20607,
+      "sell_price": 21456,
+      "raw_avg_price": 21220,
       "sample_count": 90,
       "sources": [
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556363+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118232+00:00",
       "region": "四川绵阳"
     },
     {
@@ -130,21 +130,21 @@
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556679+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118497+00:00",
       "region": "四川绵阳"
     },
     {
       "category_id": "paper_hunhe",
       "name": "混合废纸",
-      "buy_price": 1531,
-      "sell_price": 1593,
-      "raw_avg_price": 1578,
+      "buy_price": 1549,
+      "sell_price": 1613,
+      "raw_avg_price": 1597,
       "sample_count": 11,
       "sources": [
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556693+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118509+00:00",
       "region": "四川绵阳"
     },
     {
@@ -158,7 +158,7 @@
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556698+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118510+00:00",
       "region": "四川绵阳"
     },
     {
@@ -172,7 +172,7 @@
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556700+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118512+00:00",
       "region": "四川绵阳"
     },
     {
@@ -186,49 +186,51 @@
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556703+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118514+00:00",
       "region": "四川绵阳"
     },
     {
       "category_id": "plastic_abs",
       "name": "ABS",
-      "buy_price": 14283,
-      "sell_price": 14872,
-      "raw_avg_price": 14488,
-      "sample_count": 142,
+      "buy_price": 11519,
+      "sell_price": 11994,
+      "raw_avg_price": 11875,
+      "sample_count": 194,
       "sources": [
         "金投网",
+        "生意社",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556634+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118461+00:00",
       "region": "四川绵阳"
     },
     {
       "category_id": "plastic_pc",
       "name": "PC塑料",
-      "buy_price": 14744,
-      "sell_price": 15352,
-      "raw_avg_price": 15105,
+      "buy_price": 14560,
+      "sell_price": 15160,
+      "raw_avg_price": 14868,
       "sample_count": 34,
       "sources": [
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556668+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118488+00:00",
       "region": "四川绵阳"
     },
     {
       "category_id": "plastic_pe",
       "name": "PE膜",
-      "buy_price": 10119,
-      "sell_price": 10536,
-      "raw_avg_price": 10432,
-      "sample_count": 59,
+      "buy_price": 9871,
+      "sell_price": 10278,
+      "raw_avg_price": 10176,
+      "sample_count": 61,
       "sources": [
         "金投网",
+        "生意社",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556643+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118468+00:00",
       "region": "四川绵阳"
     },
     {
@@ -242,36 +244,36 @@
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556673+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118491+00:00",
       "region": "四川绵阳"
     },
     {
       "category_id": "plastic_pp",
       "name": "PP编织袋",
-      "buy_price": 8374,
-      "sell_price": 8719,
-      "raw_avg_price": 8633,
-      "sample_count": 128,
-      "sources": [
-        "金投网",
-        "四川绵阳地区修正"
-      ],
-      "scraped_at": "2026-12-10T02:47:11.556662+00:00",
-      "region": "四川绵阳"
-    },
-    {
-      "category_id": "plastic_ps",
-      "name": "PS塑料",
-      "buy_price": 9731,
-      "sell_price": 10132,
-      "raw_avg_price": 10032,
-      "sample_count": 17,
+      "buy_price": 8092,
+      "sell_price": 8425,
+      "raw_avg_price": 8294,
+      "sample_count": 134,
       "sources": [
         "金投网",
         "生意社",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556614+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118483+00:00",
+      "region": "四川绵阳"
+    },
+    {
+      "category_id": "plastic_ps",
+      "name": "PS塑料",
+      "buy_price": 10367,
+      "sell_price": 10795,
+      "raw_avg_price": 10688,
+      "sample_count": 13,
+      "sources": [
+        "金投网",
+        "四川绵阳地区修正"
+      ],
+      "scraped_at": "2026-12-10T19:29:59.118438+00:00",
       "region": "四川绵阳"
     },
     {
@@ -285,7 +287,7 @@
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556677+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118495+00:00",
       "region": "四川绵阳"
     },
     {
@@ -299,7 +301,7 @@
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556690+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118506+00:00",
       "region": "四川绵阳"
     },
     {
@@ -313,7 +315,7 @@
         "金投网",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556687+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118503+00:00",
       "region": "四川绵阳"
     },
     {
@@ -327,21 +329,21 @@
         "由书纸价格推导（参考）",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556730+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118536+00:00",
       "region": "四川绵阳"
     },
     {
       "category_id": "paper_huangban",
       "name": "黄板纸",
-      "buy_price": 1091,
-      "sell_price": 1136,
-      "raw_avg_price": 1114,
+      "buy_price": 1104,
+      "sell_price": 1149,
+      "raw_avg_price": 1127,
       "sample_count": 11,
       "sources": [
         "由混合废纸价格推导（参考）",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556734+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118538+00:00",
       "region": "四川绵阳"
     },
     {
@@ -355,7 +357,7 @@
         "由平板玻璃价格推导（参考）",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556737+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118541+00:00",
       "region": "四川绵阳"
     },
     {
@@ -369,7 +371,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556889+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118656+00:00",
       "region": "四川绵阳"
     },
     {
@@ -383,7 +385,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556884+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118652+00:00",
       "region": "四川绵阳"
     },
     {
@@ -397,7 +399,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556894+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118660+00:00",
       "region": "四川绵阳"
     },
     {
@@ -411,7 +413,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556891+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118658+00:00",
       "region": "四川绵阳"
     },
     {
@@ -425,7 +427,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区修正"
       ],
-      "scraped_at": "2026-12-10T02:47:11.556886+00:00",
+      "scraped_at": "2026-12-10T19:29:59.118654+00:00",
       "region": "四川绵阳"
     }
   ],
@@ -457,20 +459,20 @@
     {
       "website_name": "生意社-橡胶行情",
       "status": "success",
-      "items_scraped": 2,
+      "items_scraped": 30,
       "error_msg": ""
     },
     {
       "website_name": "生意社-玻璃行情",
       "status": "success",
-      "items_scraped": 2,
+      "items_scraped": 30,
       "error_msg": ""
     },
     {
       "website_name": "ZZ91再生网-废纸行情",
       "status": "failed",
       "items_scraped": 0,
-      "error_msg": "HTTP 501"
+      "error_msg": "ZZ91 废纸: JS渲染页面，请使用Puppeteer方案"
     },
     {
       "website_name": "ZZ91再生网-废塑料行情",
