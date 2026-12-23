@@ -13,8 +13,22 @@
         "batch_size": 100,
         "max_age_days": 7,
         "channels": [
-          {"prefix": "js_", "range": [0, 1500], "desc": "废金属"},
-          {"prefix": "other_", "range": [0, 10000], "desc": "废纸/塑料/橡胶/玻璃"}
+          {
+            "prefix": "js_",
+            "range": [
+              0,
+              1500
+            ],
+            "desc": "废金属"
+          },
+          {
+            "prefix": "other_",
+            "range": [
+              0,
+              10000
+            ],
+            "desc": "废纸/塑料/橡胶/玻璃"
+          }
         ]
       }
     },
@@ -27,7 +41,10 @@
       "enabled": false,
       "api_config": {
         "category": "废纸",
-        "pages": [1, 2],
+        "pages": [
+          1,
+          2
+        ],
         "price_selector": "table tbody tr"
       }
     },
@@ -40,7 +57,11 @@
       "enabled": false,
       "api_config": {
         "category": "废金属",
-        "pages": [1, 2, 3],
+        "pages": [
+          1,
+          2,
+          3
+        ],
         "price_selector": "table tbody tr"
       }
     },
@@ -53,7 +74,10 @@
       "enabled": false,
       "api_config": {
         "category": "废塑料",
-        "pages": [1, 2],
+        "pages": [
+          1,
+          2
+        ],
         "price_selector": "table tbody tr"
       }
     },
@@ -66,7 +90,9 @@
       "enabled": true,
       "api_config": {
         "category": "废橡胶",
-        "pages": [1],
+        "pages": [
+          1
+        ],
         "price_selector": "table tbody tr"
       }
     },
@@ -79,41 +105,139 @@
       "enabled": true,
       "api_config": {
         "category": "废玻璃",
-        "pages": [1],
+        "pages": [
+          1
+        ],
         "price_selector": "table tbody tr"
       }
     },
     {
-      "name": "ZZ91再生网-废纸行情",
-      "type": "zz91_api",
-      "baseUrl": "https://jiage.zz91.com/feizhi/",
-      "description": "ZZ91再生网废纸价格（JS渲染+API可用，接口待对接）",
-      "intervalMinutes": 240,
+      "name": "ZZ91再生网-报价行情动态",
+      "type": "zz91_pricelist",
+      "baseUrl": "https://jiage.zz91.com/pc/api_pricelist.html",
+      "description": "公开报价列表接口：只采品名/地区/日期/涨跌方向元数据；价格对非会员锁闭，不采集、不绕过付费墙",
+      "intervalMinutes": 360,
       "enabled": true,
       "api_config": {
-        "category": "废纸"
-      }
-    },
-    {
-      "name": "ZZ91再生网-废塑料行情",
-      "type": "zz91_api",
-      "baseUrl": "https://jiage.zz91.com/feisuliao/",
-      "description": "ZZ91再生网废塑料价格（JS渲染+API可用，接口待对接）",
-      "intervalMinutes": 240,
-      "enabled": true,
-      "api_config": {
-        "category": "废塑料"
-      }
-    },
-    {
-      "name": "ZZ91再生网-废金属行情",
-      "type": "zz91_api",
-      "baseUrl": "https://jiage.zz91.com/feijinshu/",
-      "description": "ZZ91再生网废金属价格（JS渲染+API可用，接口待对接）",
-      "intervalMinutes": 240,
-      "enabled": true,
-      "api_config": {
-        "category": "废金属"
+        "max_age_days": 3,
+        "categories": [
+          {
+            "category_id": 1358,
+            "name": "废旧金属"
+          },
+          {
+            "category_id": 607,
+            "name": "废铜"
+          },
+          {
+            "category_id": 608,
+            "name": "废铝"
+          },
+          {
+            "category_id": 609,
+            "name": "废铅废锌"
+          },
+          {
+            "category_id": 611,
+            "name": "废锡"
+          },
+          {
+            "category_id": 612,
+            "name": "废镍"
+          },
+          {
+            "category_id": 613,
+            "name": "废钢"
+          },
+          {
+            "category_id": 614,
+            "name": "废铁"
+          },
+          {
+            "category_id": 615,
+            "name": "废不锈钢"
+          },
+          {
+            "category_id": 1483,
+            "name": "废电瓶"
+          },
+          {
+            "category_id": 921,
+            "name": "废铜企业报价"
+          },
+          {
+            "category_id": 922,
+            "name": "废铝企业报价"
+          },
+          {
+            "category_id": 924,
+            "name": "废锌企业报价"
+          },
+          {
+            "category_id": 925,
+            "name": "废锡企业报价"
+          },
+          {
+            "category_id": 1482,
+            "name": "废电瓶企业报价"
+          },
+          {
+            "category_id": 1369,
+            "name": "钢厂废钢报价"
+          },
+          {
+            "category_id": 1370,
+            "name": "钢厂废钢调价"
+          },
+          {
+            "category_id": 1362,
+            "name": "再生塑料"
+          },
+          {
+            "category_id": 1499,
+            "name": "再生PE"
+          },
+          {
+            "category_id": 1500,
+            "name": "再生PP"
+          },
+          {
+            "category_id": 1501,
+            "name": "再生PET"
+          },
+          {
+            "category_id": 1502,
+            "name": "r-PE"
+          },
+          {
+            "category_id": 1505,
+            "name": "PCR颗粒"
+          },
+          {
+            "category_id": 1506,
+            "name": "r-PET"
+          },
+          {
+            "category_id": 1509,
+            "name": "废橡胶"
+          },
+          {
+            "category_id": 1247,
+            "name": "轮胎"
+          },
+          {
+            "category_id": 741,
+            "name": "日废"
+          },
+          {
+            "category_id": 742,
+            "name": "欧废"
+          },
+          {
+            "category_id": 743,
+            "name": "美废"
+          }
+        ]
       }
     },
     {

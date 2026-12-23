@@ -25,6 +25,7 @@ from bs4 import BeautifulSoup
 BASE_DIR = Path(__file__).resolve().parent.parent
 RULES_FILE = BASE_DIR / "data" / "crawler-rules.json"
 OUTPUT_FILE = BASE_DIR / "data" / "scraped-prices.json"
+MARKET_EVENTS_FILE = BASE_DIR / "data" / "market-events.json"
 
 REQUEST_TIMEOUT = 20  # 单个请求超时秒数
 MIN_DELAY = 2.0       # 站点间最小延迟秒数
@@ -36,15 +37,62 @@ MAX_AGE_DAYS = 7      # 只接受近 7 天的报价（按接口 time 字段判�
 BRAND_REGION_KEYWORDS = (
     "国产", "进口", "石化", "化学", "化工", "巴斯夫", "杜邦", "奇美",
     "金川", "弘景", "钰银", "万华", "燕山", "鲁西", "镇江", "美国", "德国", "台湾",
+    # M1: ZZ91 报价里大量出现企业/厂牌名，不能当成地理地区
+    "新材料", "货场", "冶金", "纸业", "集团", "科技", "实业", "有限公司", "公司",
+    "锻造", "铝业", "铜业", "塑胶", "化纤", "合金", "再生", "资源", "金属",
+    "钢铁", "钢", "厂", "CIF",
+)
+BRAND_REGION_SUFFIXES = (
+    "厂", "材料", "资源", "再生", "金属", "钢铁", "新材料", "货场", "冶金",
+    "纸业", "集团", "科技", "实业", "公司", "合金", "锻造",
+)
+# 区域/贸易口径，不是具体地理地区
+NON_GEO_MARKERS = ("CIF", "到厂", "出厂", "均价", "区域", "国内", "主流", "含税", "某厂")
+
+# 严格地理白名单：用于统计"覆盖多少个地区"，宁可漏统计，也不把厂牌虚报成地区
+CN_GEO_PREFIXES = (
+    "北京", "天津", "上海", "重庆", "河北", "山西", "辽宁", "吉林", "黑龙江",
+    "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南", "湖北", "湖南",
+    "广东", "海南", "四川", "贵州", "云南", "陕西", "甘肃", "青海", "内蒙古",
+    "广西", "西藏", "宁夏", "新疆", "香港", "澳门", "台湾",
+    "佛山", "清远", "临沂", "济源", "余姚", "江阴", "汨罗", "江浙沪", "华东", "华南", "华北",
+)
+CN_GEO_SUFFIXES = ("省", "市", "地区", "区域", "县", "区")
+# 常见地级市/集散地名（配合省级前缀使用，用于剔除"江西保太"这类企业名）
+CN_CITY_NAMES = (
+    "成都", "绵阳", "德阳", "芜湖", "合肥", "临沂", "威海", "潍坊", "青岛", "烟台", "济南",
+    "南海", "揭阳", "清远", "佛山", "东莞", "广州", "深圳", "河源", "宿迁", "戴南",
+    "无锡", "苏州", "连云港", "保定", "沧州", "唐山", "秦皇岛", "洛阳", "济源", "杭州",
+    "湖州", "衢州", "嘉兴", "武汉", "黄冈", "黄石", "怀化", "长沙", "嘉峪关", "兰州",
+    "福安", "泉州", "贵阳", "曲靖", "抚顺", "沈阳", "长治", "晋城", "邹平", "西宁",
+    "赣州", "南昌", "九江", "常州", "徐州", "南通", "宁波", "温州", "台州", "余姚",
 )
 
 
 def classify_region(region: str) -> str:
-    """区分地理地区(geo)与厂牌/产地(brand)，供后续按地区展示使用。"""
+    """区分地理地区(geo)、厂牌/产地(brand)与非地区口径(unknown)。"""
     r = (region or "").strip()
     if not r or r in ("-", "undefined", "none"):
         return "unknown"
-    return "brand" if any(k in r for k in BRAND_REGION_KEYWORDS) else "geo"
+    if any(k in r for k in NON_GEO_MARKERS):
+        return "unknown"
+    if any(k in r for k in BRAND_REGION_KEYWORDS) or r.endswith(BRAND_REGION_SUFFIXES):
+        return "brand"
+    return "geo"
+
+
+def is_geo_area(region: str) -> bool:
+    """严格判定是否为真实地理地区（用于统计，避免把企业名算成地区）。"""
+    r = (region or "").strip()
+    if not r or classify_region(r) != "geo":
+        return False
+    if r in CN_GEO_PREFIXES or r in ("佛山", "清远", "临沂", "济源", "余姚", "江阴", "汨罗", "江浙沪"):
+        return True
+    for p in CN_GEO_PREFIXES:
+        if r.startswith(p):
+            rest = r[len(p):].strip(" -")
+            return not rest or rest in CN_CITY_NAMES or rest.endswith(CN_GEO_SUFFIXES)
+    return r.endswith(CN_GEO_SUFFIXES)
 
 
 # 随机 User-Agent 池
@@ -1058,6 +1106,249 @@ def crawl_zz91(config: dict) -> dict:
     }
 
 
+# ==================== ZZ91 报价行情动态（公开元数据，M1） ====================
+
+def parse_qushi_lv(text) -> float:
+    """把 '+1.35%' / '-0.33%' / '0.0%' 解析成数值；无法解析返回 0.0。"""
+    try:
+        return float(str(text).strip().replace('%', '').replace('+', ''))
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def crawl_zz91_pricelist(config: dict) -> dict:
+    """
+    采集 ZZ91 /pc/api_pricelist.html 的公开元数据（品名/地区/日期/涨跌方向）。
+
+    合规边界：价格字段对非会员锁闭（isVip / price 为空），本函数刻意不采集
+    任何价格数字，也不尝试绕过付费墙。输出写入 data/market-events.json，
+    与 scraped-prices.json 解耦，不进入 merge_results 的价格中位数。
+    """
+    api_config = config.get("api_config", {})
+    base_url = config.get("baseUrl") or config.get("base_url") or "https://jiage.zz91.com/pc/api_pricelist.html"
+    categories = api_config.get("categories", [])
+    max_age_days = int(api_config.get("max_age_days", 3))
+    site_name = config.get("name", config.get("website_name", "ZZ91再生网-行情动态"))
+
+    print(f"  📡 [ZZ91行情动态] {site_name} ({len(categories)} 个品类)")
+
+    session = build_session()
+    session.headers.update({
+        "Referer": "https://jiage.zz91.com/",
+        "X-Requested-With": "XMLHttpRequest",
+    })
+
+    # 以北京时间判定新鲜度，容忍最近 N 天（含今日）
+    today_cn = datetime.now(timezone(timedelta(hours=8))).date()
+    cutoff = today_cn - timedelta(days=max_age_days - 1)
+
+    events = []
+    raw_records = 0
+    stale_dropped = 0
+    vip_locked = 0
+    errors = []
+    seen_ids = set()
+
+    for cat in categories:
+        cid = cat.get("category_id") if isinstance(cat, dict) else cat
+        cname = (cat.get("name") if isinstance(cat, dict) else "") or ""
+        scope = (cat.get("scope") if isinstance(cat, dict) else "") or "recycled"
+        if not cid:
+            continue
+        try:
+            resp = session.get(
+                base_url,
+                params={"page": 1, "category_id": cid, "type_id": ""},
+                timeout=REQUEST_TIMEOUT,
+            )
+            payload = resp.json()
+            if str(payload.get("err")) != "false":
+                errors.append(f"{cid}: err={payload.get('err')} {payload.get('msg', '')}")
+                continue
+            data = payload.get("data") or []
+            if isinstance(data, dict):
+                data = data.get("list") or data.get("data") or []
+
+            for item in data:
+                raw_records += 1
+                postdate = str(item.get("postdate", ""))[:10]
+                try:
+                    pdate = datetime.strptime(postdate, "%Y-%m-%d").date()
+                except ValueError:
+                    stale_dropped += 1
+                    continue
+                if pdate < cutoff or pdate > today_cn:
+                    stale_dropped += 1
+                    continue
+
+                priceid = item.get("priceid") or item.get("id")
+                if priceid in seen_ids:
+                    continue
+                seen_ids.add(priceid)
+
+                area = str(item.get("area", "") or "").strip()
+                lv_text = str(item.get("qushi_lv", "") or "").strip()
+                qushi_type = str(item.get("qushi_type", "") or "").strip()
+                if qushi_type not in ("up", "down", "same"):
+                    qushi_type = "same"
+                if item.get("isVip") or str(item.get("price", "") or "").strip():
+                    vip_locked += 1
+                try:
+                    qushi = float(item.get("qushi") or 0)
+                except (TypeError, ValueError):
+                    qushi = 0.0
+
+                events.append({
+                    "id": f"zz91_{priceid}",
+                    "priceid": priceid,
+                    "category_id": cid,
+                    "category_name": cname or str(item.get("type_name", "") or ""),
+                    "scope": scope,
+                    "label": str(item.get("label", "") or "").strip(),
+                    "spec": str(item.get("spec", "") or "").strip(),
+                    "area": area,
+                    "region_kind": classify_region(area),
+                    "parent_type_name": str(item.get("parent_type_name", "") or ""),
+                    "postdate": postdate,
+                    "qushi_type": qushi_type,
+                    "qushi": qushi,
+                    "qushi_lv": lv_text,
+                    "qushi_lv_value": parse_qushi_lv(lv_text),
+                    "unit": str(item.get("unit", "") or ""),
+                    "title": str(item.get("title", "") or ""),
+                    "source_type": "api_meta",
+                    "confidence": 0.9,
+                    "needs_review": False,
+                })
+        except Exception as e:
+            errors.append(f"{cid}: {type(e).__name__} {e}")
+        time.sleep(0.2)  # 礼貌间隔，避免对站方造成压力
+
+    print(f"     ✅ {len(events)} 条行情事件（丢弃过期 {stale_dropped}，会员锁价 {vip_locked}）")
+    if errors:
+        print(f"     ⚠️  {len(errors)} 个品类请求失败: {errors[:3]}")
+
+    return {
+        "website_name": site_name,
+        "status": "success" if events else "failed",
+        "items_scraped": len(events),
+        "error_msg": "" if events else "接口无近日数据; " + "; ".join(errors[:3]),
+        "http_status": 200,
+        "crawled_at": datetime.now(timezone.utc).isoformat(),
+        "events": events,
+        "market_events_meta": {
+            "categories_queried": len(categories),
+            "raw_records": raw_records,
+            "stale_dropped": stale_dropped,
+            "vip_locked": vip_locked,
+            "max_age_days": max_age_days,
+            "errors": errors,
+        },
+    }
+
+
+def write_market_events(all_logs: list, rules: dict) -> dict:
+    """把行情事件汇总成 data/market-events.json（与 scraped-prices.json 解耦）。"""
+    events = []
+    metas = []
+    for log in all_logs:
+        if log.get("events"):
+            events.extend(log["events"])
+            metas.append(log.get("market_events_meta", {}))
+
+    seen = set()
+    uniq = []
+    for e in events:
+        key = e.get("priceid") or e.get("id")
+        if key in seen:
+            continue
+        seen.add(key)
+        uniq.append(e)
+    uniq.sort(key=lambda e: (e.get("postdate", ""), abs(e.get("qushi_lv_value") or 0)), reverse=True)
+
+    def lift(e):
+        return {k: e.get(k) for k in (
+            "label", "area", "category_name", "category_id", "postdate",
+            "qushi_type", "qushi_lv", "qushi_lv_value", "title", "region_kind",
+        )}
+
+    ups = [lift(e) for e in uniq if e.get("qushi_type") == "up" and (e.get("qushi_lv_value") or 0) > 0]
+    downs = [lift(e) for e in uniq if e.get("qushi_type") == "down" and (e.get("qushi_lv_value") or 0) < 0]
+    ups.sort(key=lambda x: x["qushi_lv_value"], reverse=True)
+    downs.sort(key=lambda x: x["qushi_lv_value"])
+
+    region_stat = {}
+    cat_stat = {}
+    for e in uniq:
+        qt = e.get("qushi_type", "same")
+        area = e.get("area") or ""
+        if is_geo_area(area):
+            r = region_stat.setdefault(area, {"area": area, "count": 0, "up": 0, "down": 0})
+            r["count"] += 1
+            if qt in ("up", "down"):
+                r[qt] += 1
+        cn = e.get("category_name") or "未分类"
+        c = cat_stat.setdefault(cn, {"category_name": cn, "count": 0, "up": 0, "down": 0})
+        c["count"] += 1
+        if qt in ("up", "down"):
+            c[qt] += 1
+
+    meta = {
+        "categories_queried": sum(m.get("categories_queried", 0) for m in metas),
+        "raw_records": sum(m.get("raw_records", 0) for m in metas),
+        "deduplicated": len(events) - len(uniq),
+        "stale_dropped": sum(m.get("stale_dropped", 0) for m in metas),
+        "vip_locked": sum(m.get("vip_locked", 0) for m in metas),
+        "max_age_days": max([m.get("max_age_days", 3) for m in metas], default=3),
+        "events": len(uniq),
+        "up": sum(1 for e in uniq if e.get("qushi_type") == "up"),
+        "down": sum(1 for e in uniq if e.get("qushi_type") == "down"),
+        "same": sum(1 for e in uniq if e.get("qushi_type") == "same"),
+        "geo_regions": len(region_stat),
+        "brand_or_other_areas": len({e.get("area") for e in uniq
+                                    if e.get("area") and not is_geo_area(e.get("area"))}),
+        "latest_postdate": max([e.get("postdate", "") for e in uniq], default=""),
+        "price_locked": True,
+        "notice": "仅采集 ZZ91 公开报价元数据（品名/地区/日期/涨跌方向），价格对非会员锁闭；本文件不含价格数字，也不参与基准价计算。",
+    }
+
+    output = {
+        "version": rules.get("version", "1.0.0"),
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "source": {
+            "name": "ZZ91再生网 报价列表（公开元数据）",
+            "url": "https://jiage.zz91.com/pc/api_pricelist.html",
+            "site": "https://jiage.zz91.com/",
+            "price_locked": True,
+        },
+        "meta": meta,
+        "events": uniq,
+        "summary": {
+            "top_up": ups[:10],
+            "top_down": downs[:10],
+            "by_region": sorted(region_stat.values(), key=lambda x: (-(x["up"] + x["down"]), -x["count"]))[:20],
+            "by_category": sorted(cat_stat.values(), key=lambda x: (-(x["up"] + x["down"]), -x["count"]))[:20],
+        },
+        "logs": [
+            {
+                "website_name": log["website_name"],
+                "status": log["status"],
+                "events": log.get("items_scraped", 0),
+                "error_msg": log.get("error_msg", ""),
+            }
+            for log in all_logs if log.get("market_events_meta")
+        ],
+    }
+
+    MARKET_EVENTS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(MARKET_EVENTS_FILE, "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+
+    print(f"\n📁 已保存: {MARKET_EVENTS_FILE}")
+    print(f"   📈 行情事件 {meta['events']} 条（涨 {meta['up']} / 跌 {meta['down']} / 平 {meta['same']}），覆盖 {meta['geo_regions']} 个地理地区")
+    return output
+
+
 def crawl_site(config: dict) -> dict:
     """爬取单个站点"""
     site_name = config.get("name", config.get("website_name", "未知站点"))
@@ -1381,6 +1672,8 @@ def main():
                 log = crawl_100ppi(site)
             elif site_type == "zz91_api":
                 log = crawl_zz91(site)
+            elif site_type == "zz91_pricelist":
+                log = crawl_zz91_pricelist(site)
             else:
                 log = crawl_site(site)
             all_logs.append(log)
@@ -1529,6 +1822,9 @@ def main():
         json.dump(output, f, ensure_ascii=False, indent=2)
 
     print(f"\n📁 已保存: {OUTPUT_FILE}")
+
+    # M1: 行情动态事件单独输出，不塞进 scraped-prices.json
+    write_market_events(all_logs, rules)
 
     # 5. 打印结果
     if prices:

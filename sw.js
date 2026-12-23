@@ -2,7 +2,7 @@
  * Service Worker - 离线缓存
  * 缓存所有静态资源，断网时仍可使用
  */
-const CACHE_NAME = 'feipin-v1.0.4';
+const CACHE_NAME = 'feipin-v1.0.5';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -12,9 +12,10 @@ const ASSETS_TO_CACHE = [
   './js/crawler.js?v=1.0.4',
   './js/charts.js?v=1.0.4',
   './js/export.js?v=1.0.4',
-  './js/app.js?v=1.0.4',
+  './js/app.js?v=1.0.5',
   './manifest.json',
   './data/crawler-rules.json',
+  './data/market-events.json',
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
 ];
 
@@ -66,8 +67,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // crawler-rules.json 走网络优先，确保总是获取最新规则文件
-  if (url.pathname.endsWith('crawler-rules.json')) {
+  // 规则文件与行情动态走网络优先，确保总是获取最新数据；离线时回落缓存
+  if (url.pathname.endsWith('crawler-rules.json') || url.pathname.endsWith('market-events.json')) {
     event.respondWith(
       fetch(event.request)
         .then(response => {

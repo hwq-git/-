@@ -40,6 +40,7 @@ const App = (() => {
 
       progress('渲染行情...');
       await renderMarket();
+      await renderMarketEvents();
 
       progress('渲染记账...');
       await renderLedger();
@@ -216,6 +217,65 @@ const App = (() => {
   }
 
   // 搜索 & 筛选
+  // ===== M1: 行情动态（ZZ91 公开元数据，只显示涨跌方向，不含价格数字） =====
+  async function renderMarketEvents() {
+    const el = document.getElementById('market-events-card');
+    if (!el) return;
+    try {
+      const resp = await fetch('./data/market-events.json', { cache: 'no-store' });
+      if (!resp.ok) { el.style.display = 'none'; return; }
+      const d = await resp.json();
+      const m = d.meta || {}, s = d.summary || {};
+      const ups = (s.top_up || []).slice(0, 5);
+      const downs = (s.top_down || []).slice(0, 5);
+      if (!m.events) { el.style.display = 'none'; return; }
+
+      const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g,
+        c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const badge = (bg, color, text) =>
+        `<span style="display:inline-block;padding:3px 9px;border-radius:10px;font-size:12px;font-weight:600;background:${bg};color:${color};">${text}</span>`;
+      const row = (e, isUp) => {
+        // 中国市场习惯：涨红跌绿
+        const color = isUp ? '#d93025' : '#188038';
+        const name = esc(e.label || e.title || '未知品名');
+        return `<div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #f1f3f4;font-size:13px;line-height:1.4;">
+          <span style="color:${color};font-weight:700;min-width:14px;">${isUp ? '▲' : '▼'}</span>
+          <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${name} · ${esc(e.category_name || '')}">${name}</span>
+          <span style="color:#888;font-size:12px;white-space:nowrap;">${esc(e.area || '未标注')}</span>
+          <span style="color:${color};font-weight:700;white-space:nowrap;min-width:58px;text-align:right;">${esc(e.qushi_lv || '')}</span>
+        </div>`;
+      };
+      const block = (title, items, isUp) =>
+        `<div style="flex:1;min-width:160px;">
+           <div style="font-size:12px;font-weight:600;color:${isUp ? '#d93025' : '#188038'};margin-bottom:2px;">${title}</div>
+           ${items.length ? items.map(e => row(e, isUp)).join('') : '<div style="font-size:12px;color:#aaa;padding:6px 0;">暂无</div>'}
+         </div>`;
+
+      el.style.cssText = 'display:block;margin:0 12px 12px;padding:12px;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);';
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:15px;">📡 今日行情动态</strong>
+          <span style="font-size:12px;color:#888;">${esc(m.latest_postdate || '')} · ${m.events || 0} 条</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+          ${badge('#fce8e6', '#d93025', `涨 ${m.up || 0}`)}
+          ${badge('#e6f4ea', '#188038', `跌 ${m.down || 0}`)}
+          ${badge('#f1f3f4', '#5f6368', `平 ${m.same || 0}`)}
+          <span style="font-size:12px;color:#888;margin-left:2px;">覆盖 ${m.geo_regions || 0} 个地区${m.brand_or_other_areas ? ' · ' + m.brand_or_other_areas + ' 个厂牌报价' : ''}</span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          ${block('▲ 涨幅榜', ups, true)}
+          ${block('▼ 跌幅榜', downs, false)}
+        </div>
+        <div style="font-size:11px;color:#999;line-height:1.5;margin-top:8px;">
+          ℹ️ ${esc(m.notice || '数据来自 ZZ91 公开报价元数据，价格对非会员锁闭，此处仅显示涨跌方向。')}右侧标注为地区或厂牌名。
+        </div>`;
+    } catch (e) {
+      console.warn('[App] 行情动态加载失败:', e);
+      el.style.display = 'none';
+    }
+  }
+
   function filterCategories(value) {
     currentSearch = value.trim();
     renderMarket();
@@ -847,6 +907,7 @@ const App = (() => {
   async function refreshData() {
     showToast('🔄 正在刷新...');
     await renderMarket();
+    await renderMarketEvents();
     await renderLedger();
     await Crawler.restoreStatusBar();
     showToast('✅ 已刷新');
@@ -1016,7 +1077,7 @@ const App = (() => {
     showPriceDetail, showPriceModal, savePrice, checkPriceCompare,
     showLedgerModal, setLedgerType, saveLedger,
     closeModal, showToast, refreshData,
-    renderMarket, renderLedger, renderTrendChart, setTrendPeriod,
+    renderMarket, renderMarketEvents, renderLedger, renderTrendChart, setTrendPeriod,
     renderSettings, renderCrawlerStatus, updateSetting,
     showAuthModal, saveAuth, testAuth,
     showPriceKgHint,
