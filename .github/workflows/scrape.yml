@@ -16,10 +16,10 @@ jobs:
 
     steps:
       - name: 检出代码
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 设置 Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -56,10 +56,28 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/scraped-prices.json data/market-events.json
-          git diff --staged --quiet || git commit -m "📊 更新废品价格数据与行情动态 (${{ steps.check_output.outputs.categories }}品类/${{ steps.check_output.outputs.events }}事件) [skip ci]"
-          git pull --rebase origin main
-          git push
+
+          # 数据文件是生成物：先暂存本次结果，再对齐到最新 main，最后放回。
+          # 这样重跑旧 run 或与其它提交并发时，不会在 git pull --rebase 上产生数据冲突。
+          rm -f /tmp/scraped-prices.json /tmp/market-events.json
+          cp data/scraped-prices.json /tmp/scraped-prices.json
+          [ -f data/market-events.json ] && cp data/market-events.json /tmp/market-events.json || true
+          git fetch origin main
+          git reset --hard origin/main
+          cp /tmp/scraped-prices.json data/scraped-prices.json
+          [ -f /tmp/market-events.json ] && cp /tmp/market-events.json data/market-events.json || true
+          git add data/scraped-prices.json
+          [ -f data/market-events.json ] && git add data/market-events.json || true
+
+          if git diff --staged --quiet; then
+            echo "数据与远端一致，跳过提交"
+            exit 0
+          fi
+          git commit -m "📊 更新废品价格数据与行情动态 (${{ steps.check_output.outputs.categories }}品类/${{ steps.check_output.outputs.events }}事件) [skip ci]"
+          if ! git push origin main; then
+            echo "::error::推送数据更新失败（可能与他人提交并发），请重新运行 workflow"
+            exit 1
+          fi
 
       - name: 同步到 Gitee
         if: steps.check_output.outputs.categories != '0'
