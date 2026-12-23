@@ -1,6 +1,6 @@
 {
   "version": "3.0.0",
-  "updated_at": "2026-07-28T22:30:00+08:00",
+  "updated_at": "2026-12-23T10:58:00+08:00",
   "sites": [
     {
       "name": "曲合网-废金属现货",
@@ -85,9 +85,9 @@
       "name": "生意社-橡胶行情",
       "type": "100ppi_html",
       "baseUrl": "https://www.100ppi.com/price/plist-10-0-1.html",
-      "description": "生意社橡胶价格（天然橡胶、丁苯橡胶、顺丁橡胶等）",
+      "description": "生意社橡胶价格（天然橡胶、丁苯橡胶、顺丁橡胶等）（未匹配到有效废料品类，暂禁用）",
       "intervalMinutes": 240,
-      "enabled": true,
+      "enabled": false,
       "api_config": {
         "category": "废橡胶",
         "pages": [
@@ -100,9 +100,9 @@
       "name": "生意社-玻璃行情",
       "type": "100ppi_html",
       "baseUrl": "https://www.100ppi.com/price/plist-11-0-1.html",
-      "description": "生意社玻璃价格（平板玻璃、浮法玻璃等）",
+      "description": "生意社玻璃价格（平板玻璃、浮法玻璃等）（未匹配到有效废料品类，暂禁用）",
       "intervalMinutes": 240,
-      "enabled": true,
+      "enabled": false,
       "api_config": {
         "category": "废玻璃",
         "pages": [

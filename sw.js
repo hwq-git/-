@@ -2,11 +2,11 @@
  * Service Worker - 离线缓存
  * 缓存所有静态资源，断网时仍可使用
  */
-const CACHE_NAME = 'feipin-v1.0.7';
+const CACHE_NAME = 'feipin-v1.0.8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './css/style.css?v=1.0.4',
+  './css/style.css?v=1.0.8',
   './js/db.js?v=1.0.4',
   './js/seed-data.js?v=1.0.4',
   './js/crawler.js?v=1.0.4',
@@ -15,7 +15,7 @@ const ASSETS_TO_CACHE = [
   './js/share.js?v=1.0.7',
   './js/qrcode.min.js',
   './js/html5-qrcode.min.js',
-  './js/app.js?v=1.0.7',
+  './js/app.js?v=1.0.8',
   './js/ocr.js?v=1.0.6',
   './manifest.json',
   './data/crawler-rules.json',

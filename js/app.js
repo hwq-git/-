@@ -165,6 +165,19 @@ const App = (() => {
       };
       const src = sourceMap[latest.source] || sourceMap.seed;
 
+      // P1: 模拟/推导/系数估算必须有醒目标记，避免被当成真实成交价
+      const isSimulated = latest.source === 'simulated' || latest.source_type === 'simulated';
+      const isDerived = latest.source_type === 'derived';
+      const isEstimate = latest.region_estimate === true;
+      const dataBadge = isSimulated
+        ? '<span class="sim-badge" title="模拟参考价，非真实行情">模拟</span>'
+        : isDerived
+          ? '<span class="sim-badge" title="由其它品类价格推导，仅供参考">推导</span>'
+          : '';
+      const estBadge = isEstimate
+        ? '<span class="est-badge" title="按地区系数估算，非当地真实成交价；录入本地成交价更准">估算</span>'
+        : '';
+
       const isFav = favoriteIds.has(cat.id);
       const timeAgo = getTimeAgo(latest.recorded_at);
       const isTonUnit = cat.unit === '元/吨';
@@ -185,6 +198,7 @@ const App = (() => {
             <div class="price-card-name">
               <span class="cat-icon">${cat.icon || '📋'}</span>
               <span>${cat.name}</span>
+              ${dataBadge}${estBadge}
             </div>
             <button class="fav-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); App.toggleFavorite('${cat.id}')">
               ${isFav ? '⭐' : '☆'}
@@ -510,7 +524,10 @@ const App = (() => {
     const allPrices = await DB.getAll('prices');
     const userCount = allPrices.filter(p => p.source === 'user').length;
     const realCount = allPrices.filter(p => p.source === 'crawler').length;
-    const simCount = allPrices.filter(p => p.source === 'simulated' || p.source === 'seed').length;
+    const simCount = allPrices.filter(p =>
+      p.source === 'simulated' || p.source === 'seed' ||
+      p.source_type === 'simulated' || p.source_type === 'derived'
+    ).length;
 
     // 统计实际数据来源
     const sourceDetails = {};
@@ -579,7 +596,7 @@ const App = (() => {
         <span class="value" style="color:var(--primary);">${realCount} 条</span>
       </div>
       <div class="crawler-status-item">
-        <span class="label">📊 模拟行情</span>
+        <span class="label">📊 模拟/推导（仅参考）</span>
         <span class="value" style="color:#ef6c00;">${simCount} 条</span>
       </div>
       ${sourceDetailHtml}
