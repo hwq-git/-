@@ -41,6 +41,7 @@ const App = (() => {
       progress('渲染行情...');
       await renderMarket();
       await renderMarketEvents();
+      await renderUpstreamReference();
 
       progress('渲染记账...');
       await renderLedger();
@@ -140,20 +141,52 @@ const App = (() => {
     }
 
     const regionCode = await DB.getSetting('current_region', 'default');
+    const viewRegion = await DB.getSetting('market_view_region', '');
+    const regional = await loadRegionalPrices();
+    await renderRegionSelect(viewRegion);
     const cards = [];
 
     for (const cat of subCategories) {
-      const latest = await DB.getLatestPrice(cat.id, regionCode);
+      let latest = await DB.getLatestPrice(cat.id, regionCode);
+
+      // P0: 选中地区且有该品类真实地区报价时，用地区真实价替代全国基准/系数估算
+      const regionList = (regional && regional.by_category && regional.by_category[cat.id])
+        ? (regional.by_category[cat.id].regions || []) : [];
+      const regionEntry = (viewRegion && regionList.length)
+        ? (regionList.find(r => r.region === viewRegion) || null) : null;
+      if (!latest && regionEntry) {
+        latest = {
+          category_id: cat.id,
+          buy_price: regionEntry.buy_price,
+          sell_price: regionEntry.sell_price,
+          source: 'crawler',
+          source_detail: `${regionEntry.region} · 现货基准 · ${regionEntry.sample_count}样本`,
+          recorded_at: regionEntry.date ? `${regionEntry.date}T12:00:00.000Z` : new Date().toISOString(),
+        };
+      }
       if (!latest) continue;
+      if (regionEntry) {
+        latest = {
+          ...latest,
+          buy_price: regionEntry.buy_price,
+          sell_price: regionEntry.sell_price,
+          source: 'crawler',
+          source_detail: `${regionEntry.region} · 现货基准 · ${regionEntry.sample_count}样本`,
+          recorded_at: regionEntry.date ? `${regionEntry.date}T12:00:00.000Z` : latest.recorded_at,
+          region_estimate: false,
+          source_type: 'market',
+        };
+      }
+      const usingRegion = !!regionEntry;
 
       const history = await DB.getPriceHistory(cat.id, 7, regionCode);
-      const prevPrice = history.length >= 2 ? history[history.length - 2] : null;
+      const prevPrice = (!usingRegion && history.length >= 2) ? history[history.length - 2] : null;
       const change = prevPrice ? ((latest.buy_price + latest.sell_price) / 2) - ((prevPrice.buy_price + prevPrice.sell_price) / 2) : 0;
       const changePercent = prevPrice ? (change / ((prevPrice.buy_price + prevPrice.sell_price) / 2) * 100) : 0;
 
-      const changeClass = change > 0 ? 'up' : change < 0 ? 'down' : 'flat';
+      const changeClass = usingRegion ? 'flat' : (change > 0 ? 'up' : change < 0 ? 'down' : 'flat');
       const changeIcon = change > 0 ? '↑' : change < 0 ? '↓' : '→';
-      const changeText = change === 0 ? '持平' : `${changeIcon} ${Math.abs(change).toFixed(0)} (${Math.abs(changePercent).toFixed(1)}%)`;
+      const changeText = usingRegion ? '地区实时' : (change === 0 ? '持平' : `${changeIcon} ${Math.abs(change).toFixed(0)} (${Math.abs(changePercent).toFixed(1)}%)`);
 
       // ✅ 增强：显示具体数据来源
       const sourceMap = {
@@ -163,7 +196,9 @@ const App = (() => {
         share: { tag: '👥', label: '分享', class: 'share' },
         seed: { tag: '📦', label: '参考', class: 'seed' },
       };
-      const src = sourceMap[latest.source] || sourceMap.seed;
+      const src = usingRegion
+        ? { tag: '📍', label: latest.source_detail, class: 'crawler' }
+        : (sourceMap[latest.source] || sourceMap.seed);
 
       // P1: 模拟/推导/系数估算必须有醒目标记，避免被当成真实成交价
       const isSimulated = latest.source === 'simulated' || latest.source_type === 'simulated';
@@ -176,6 +211,9 @@ const App = (() => {
           : '';
       const estBadge = isEstimate
         ? '<span class="est-badge" title="按地区系数估算，非当地真实成交价；录入本地成交价更准">估算</span>'
+        : '';
+      const regionsBtn = regionList.length > 0
+        ? `<button class="region-count-btn" onclick="event.stopPropagation(); App.showRegionalPrices('${cat.id}')" title="查看该品类各地区真实报价">📍 ${regionList.length} 个地区</button>`
         : '';
 
       const isFav = favoriteIds.has(cat.id);
@@ -198,7 +236,7 @@ const App = (() => {
             <div class="price-card-name">
               <span class="cat-icon">${cat.icon || '📋'}</span>
               <span>${cat.name}</span>
-              ${dataBadge}${estBadge}
+              ${dataBadge}${estBadge}${regionsBtn}
             </div>
             <button class="fav-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); App.toggleFavorite('${cat.id}')">
               ${isFav ? '⭐' : '☆'}
@@ -228,6 +266,125 @@ const App = (() => {
     }
 
     listEl.innerHTML = cards.join('');
+  }
+
+  // ===== P0: 地区报价（曲合网真实地区基准） =====
+  let regionalPricesCache = null;
+
+  async function loadRegionalPrices(force = false) {
+    if (regionalPricesCache && !force) return regionalPricesCache;
+    try {
+      const resp = await fetch('./data/regional-prices.json', { cache: 'no-store' });
+      if (resp.ok) regionalPricesCache = await resp.json();
+    } catch (e) { /* 地区数据缺失时降级为全国基准 */ }
+    return regionalPricesCache;
+  }
+
+  async function renderRegionSelect(selected) {
+    const sel = document.getElementById('region-view-select');
+    if (!sel) return;
+    const data = await loadRegionalPrices();
+    const byRegion = (data && data.by_region) || {};
+    const cur = selected || '';
+    const opts = ['<option value="">全国基准（估算）</option>'];
+    Object.keys(byRegion).forEach(r => {
+      const n = (byRegion[r] || []).length;
+      opts.push(`<option value="${escapeHtml(r)}"${r === cur ? ' selected' : ''}>${escapeHtml(r)}（${n} 类）</option>`);
+    });
+    sel.innerHTML = opts.join('');
+    sel.value = (cur && byRegion[cur]) ? cur : '';
+  }
+
+  async function setViewRegion(region) {
+    await DB.setSetting('market_view_region', region || '');
+    await renderMarket();
+    showToast(region ? `📍 已切换到 ${region} 地区报价` : '📍 已切换回全国基准');
+  }
+
+  async function showRegionalPrices(catId) {
+    const data = await loadRegionalPrices();
+    const cat = data && data.by_category && data.by_category[catId];
+    if (!cat || !cat.regions || cat.regions.length === 0) {
+      showToast('该品类暂无地区报价');
+      return;
+    }
+    const titleEl = document.getElementById('regions-modal-title');
+    const bodyEl = document.getElementById('regions-modal-body');
+    if (!titleEl || !bodyEl) return;
+    titleEl.textContent = `📍 ${cat.name} · 各地区报价`;
+    const rows = cat.regions.map(r => `
+      <div class="region-row" onclick="App.pickRegion('${escapeHtml(r.region)}')">
+        <div class="region-name">${escapeHtml(r.region)}</div>
+        <div class="region-prices">
+          <span>收 ¥${Number(r.buy_price).toLocaleString()}</span>
+          <span>卖 ¥${Number(r.sell_price).toLocaleString()}</span>
+        </div>
+        <div class="region-meta">${r.sample_count} 样本 · ${escapeHtml(r.date || '')}</div>
+      </div>`).join('');
+    bodyEl.innerHTML = `
+      <div class="region-note">近 ${(data.meta && data.meta.max_age_days) || 7} 天真实报价中位数（曲合网废金属现货基准，非回收站收购价）。点击地区可切换查看。</div>
+      ${rows}`;
+    document.getElementById('modal-regions').classList.remove('hidden');
+  }
+
+  async function pickRegion(region) {
+    closeModal('modal-regions');
+    await setViewRegion(region);
+  }
+
+  // ===== P1: 上游原料参考（真实原料/成品纸价，非废料回收价） =====
+  async function renderUpstreamReference() {
+    const el = document.getElementById('upstream-reference-card');
+    if (!el) return;
+    try {
+      const resp = await fetch('./data/scraped-prices.json', { cache: 'no-store' });
+      if (!resp.ok) { el.style.display = 'none'; return; }
+      const d = await resp.json();
+      const items = d.upstream_reference || [];
+      if (!items.length) { el.style.display = 'none'; return; }
+
+      const esc = escapeHtml;
+      const groups = {};
+      items.forEach(it => {
+        const cid = it.category_id || 'other';
+        (groups[cid] = groups[cid] || []).push(it);
+      });
+      const cardsHtml = Object.keys(groups).map(cid => {
+        const list = groups[cid];
+        const seen = new Set();
+        const uniq = [];
+        for (const it of list) {
+          const key = it.name || '';
+          if (seen.has(key)) continue;
+          seen.add(key);
+          uniq.push(it);
+        }
+        const shown = uniq.slice(0, 4);
+        const rows = shown.map(it => `
+          <div class="upstream-row">
+            <span class="upstream-name" title="${esc(it.name || '')}">${esc(it.name || '')}</span>
+            <span class="upstream-region">${esc(it.region || '')}</span>
+            <span class="upstream-price">¥${Number(it.price || 0).toLocaleString()}</span>
+          </div>`).join('');
+        const catName = (allCategories.find(c => c.id === cid) || {}).name || cid;
+        return `<div class="upstream-group">
+          <div class="upstream-cat">${esc(catName)}</div>
+          ${rows}
+          ${uniq.length > 4 ? `<div class="upstream-more">还有 ${uniq.length - 4} 条报价</div>` : ''}
+        </div>`;
+      }).join('');
+
+      el.style.cssText = 'display:block;margin:0 12px 12px;padding:12px;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);';
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <strong style="font-size:15px;">🧪 上游原料参考</strong>
+          <span style="font-size:12px;color:#888;">${items.length} 条 · 非废料价</span>
+        </div>
+        <div class="upstream-note">原生塑料粒子、化工原料、成品纸等上游出厂价（元/吨），仅作走势参考，不代表废品回收价。</div>
+        <div class="upstream-grid">${cardsHtml}</div>`;
+    } catch (e) {
+      el.style.display = 'none';
+    }
   }
 
   // 搜索 & 筛选
@@ -1148,8 +1305,10 @@ const App = (() => {
 
   async function refreshData() {
     showToast('🔄 正在刷新...');
+    regionalPricesCache = null;
     await renderMarket();
     await renderMarketEvents();
+    await renderUpstreamReference();
     await renderLedger();
     await Crawler.restoreStatusBar();
     showToast('✅ 已刷新');
@@ -1319,7 +1478,8 @@ const App = (() => {
     showPriceDetail, showPriceModal, savePrice, checkPriceCompare,
     showLedgerModal, setLedgerType, saveLedger,
     closeModal, showToast, refreshData,
-    renderMarket, renderMarketEvents, renderLedger, renderTrendChart, setTrendPeriod,
+    renderMarket, renderMarketEvents, renderUpstreamReference, renderLedger, renderTrendChart, setTrendPeriod,
+    setViewRegion, showRegionalPrices, pickRegion,
     renderSettings, renderCrawlerStatus, renderUserPrices, updateSetting,
     showAuthModal, saveAuth, testAuth,
     showPriceKgHint,

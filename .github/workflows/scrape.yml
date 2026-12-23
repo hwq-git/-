@@ -54,6 +54,14 @@ jobs:
             echo "events=0" >> $GITHUB_OUTPUT
             echo "No market events generated"
           fi
+          if [ -f data/regional-prices.json ]; then
+            REGIONS=$(python -c "import json; d=json.load(open('data/regional-prices.json')); print(d.get('meta', {}).get('region_count', 0))")
+            echo "regions=$REGIONS" >> $GITHUB_OUTPUT
+            echo "Regional prices: $REGIONS regions"
+          else
+            echo "regions=0" >> $GITHUB_OUTPUT
+            echo "No regional prices generated"
+          fi
 
       - name: 提交更新
         if: steps.check_output.outputs.categories != '0'
@@ -63,21 +71,24 @@ jobs:
 
           # 数据文件是生成物：先暂存本次结果，再对齐到最新 main，最后放回。
           # 这样重跑旧 run 或与其它提交并发时，不会在 git pull --rebase 上产生数据冲突。
-          rm -f /tmp/scraped-prices.json /tmp/market-events.json
+          rm -f /tmp/scraped-prices.json /tmp/market-events.json /tmp/regional-prices.json
           cp data/scraped-prices.json /tmp/scraped-prices.json
           [ -f data/market-events.json ] && cp data/market-events.json /tmp/market-events.json || true
+          [ -f data/regional-prices.json ] && cp data/regional-prices.json /tmp/regional-prices.json || true
           git fetch origin main
           git reset --hard origin/main
           cp /tmp/scraped-prices.json data/scraped-prices.json
           [ -f /tmp/market-events.json ] && cp /tmp/market-events.json data/market-events.json || true
+          [ -f /tmp/regional-prices.json ] && cp /tmp/regional-prices.json data/regional-prices.json || true
           git add data/scraped-prices.json
           [ -f data/market-events.json ] && git add data/market-events.json || true
+          [ -f data/regional-prices.json ] && git add data/regional-prices.json || true
 
           if git diff --staged --quiet; then
             echo "数据与远端一致，跳过提交"
             exit 0
           fi
-          git commit -m "📊 更新废品价格数据与行情动态 (${{ steps.check_output.outputs.categories }}品类/${{ steps.check_output.outputs.events }}事件) [skip ci]"
+          git commit -m "📊 更新废品价格数据与行情动态 (${{ steps.check_output.outputs.categories }}品类/${{ steps.check_output.outputs.events }}事件/${{ steps.check_output.outputs.regions }}地区) [skip ci]"
           if ! git push origin main; then
             echo "::error::推送数据更新失败（可能与他人提交并发），请重新运行 workflow"
             exit 1

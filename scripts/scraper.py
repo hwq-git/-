@@ -26,6 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 RULES_FILE = BASE_DIR / "data" / "crawler-rules.json"
 OUTPUT_FILE = BASE_DIR / "data" / "scraped-prices.json"
 MARKET_EVENTS_FILE = BASE_DIR / "data" / "market-events.json"
+REGIONAL_FILE = BASE_DIR / "data" / "regional-prices.json"
 
 REQUEST_TIMEOUT = 20  # 单个请求超时秒数
 MIN_DELAY = 2.0       # 站点间最小延迟秒数
@@ -1508,6 +1509,113 @@ def merge_results(all_logs: list) -> list:
     return prices
 
 
+# ==================== P0: 地区报价展开 ====================
+def median_value(nums: list) -> float:
+    """中位数（空列表返回 0）。"""
+    if not nums:
+        return 0
+    s = sorted(nums)
+    n = len(s)
+    if n % 2 == 1:
+        return s[n // 2]
+    return (s[n // 2 - 1] + s[n // 2]) / 2
+
+
+def clean_region_name(region: str) -> str:
+    """规范化地区名：去掉「地区/区域」后缀，保留省市名（如 佛山地区 -> 佛山）。"""
+    r = (region or "").strip()
+    return re.sub(r"(地区|区域)$", "", r).strip()
+
+
+def build_regional_prices(all_logs: list) -> dict:
+    """P0: 按 (品类, 地理地区) 聚合近 N 天真实报价，产出 data/regional-prices.json。
+
+    只统计 source_type=market 的地理地区报价（剔除上游原料与厂牌/产地），
+    每格取中位数并保留样本数与日期，用于前端「全国各地报价」展示。
+    """
+    buckets = {}  # (category_id, region) -> lists
+    for log in all_logs:
+        if log.get("status") != "success":
+            continue
+        for r in log.get("results", []):
+            if r.get("source_type") != "market":
+                continue
+            region_raw = (r.get("region") or "").strip()
+            if not region_raw or not is_geo_area(region_raw):
+                continue
+            region = clean_region_name(region_raw)
+            if not region or not is_geo_area(region):
+                continue
+            cat_id = r.get("category_id")
+            if not cat_id:
+                continue
+            b = buckets.setdefault((cat_id, region), {"prices": [], "buys": [], "sells": [], "times": []})
+            if r.get("raw_price") is not None:
+                b["prices"].append(r["raw_price"])
+            b["buys"].append(r.get("buy_price") or 0)
+            b["sells"].append(r.get("sell_price") or 0)
+            if r.get("time_ms"):
+                b["times"].append(r["time_ms"])
+
+    by_category = {}
+    region_cats = {}
+    for (cat_id, region), b in buckets.items():
+        latest_ms = max(b["times"]) if b["times"] else 0
+        date_text = ""
+        if latest_ms:
+            try:
+                date_text = datetime.fromtimestamp(latest_ms / 1000, timezone.utc).strftime("%Y-%m-%d")
+            except (ValueError, OSError, OverflowError):
+                date_text = ""
+        entry = {
+            "region": region,
+            "buy_price": round(median_value(b["buys"])),
+            "sell_price": round(median_value(b["sells"])),
+            "raw_avg_price": round(median_value(b["prices"])),
+            "sample_count": len(b["prices"]) or len(b["buys"]),
+            "date": date_text,
+        }
+        cat = by_category.setdefault(cat_id, {
+            "name": CATEGORY_NAMES.get(cat_id, cat_id),
+            "regions": [],
+        })
+        cat["regions"].append(entry)
+        region_cats.setdefault(region, set()).add(cat_id)
+
+    for cat in by_category.values():
+        cat["regions"].sort(key=lambda x: (-x["sample_count"], x["region"]))
+
+    by_region = {
+        region: sorted(cats)
+        for region, cats in sorted(region_cats.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    }
+
+    return {
+        "scraped_at": datetime.now(timezone.utc).isoformat(),
+        "meta": {
+            "max_age_days": MAX_AGE_DAYS,
+            "category_count": len(by_category),
+            "region_count": len(by_region),
+            "entry_count": sum(len(c["regions"]) for c in by_category.values()),
+            "data_notice": "按品类×地理地区聚合的近 7 天真实报价中位数（曲合网废金属现货基准，非回收站收购价）；厂牌/产地已剔除。",
+        },
+        "by_category": dict(sorted(by_category.items())),
+        "by_region": by_region,
+    }
+
+
+def write_regional_prices(all_logs: list) -> dict:
+    """写出 data/regional-prices.json 并打印覆盖统计。"""
+    data = build_regional_prices(all_logs)
+    REGIONAL_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(REGIONAL_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    m = data["meta"]
+    print(f"\n📍 地区报价已保存: {REGIONAL_FILE}")
+    print(f"   覆盖 {m['category_count']} 个品类 × {m['region_count']} 个地区，共 {m['entry_count']} 条地区报价")
+    return data
+
+
 # ==================== 基准价格（用于模拟回退） ====================
 BASE_PRICES = {
     "paper_huangban":    {"buy": 1450, "sell": 1550, "volatility": 0.04},
@@ -1825,6 +1933,9 @@ def main():
 
     # M1: 行情动态事件单独输出，不塞进 scraped-prices.json
     write_market_events(all_logs, rules)
+
+    # P0: 按地区展开的真实报价单独输出，供前端地区切换与各地区报价列表使用
+    write_regional_prices(all_logs)
 
     # 5. 打印结果
     if prices:

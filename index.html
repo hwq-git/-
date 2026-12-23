@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻️</text></svg>">
   <title>废品行情通 - 实时回收价格查询</title>
-  <link rel="stylesheet" href="css/style.css?v=1.0.8">
+  <link rel="stylesheet" href="css/style.css?v=1.1.0">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="js/qrcode.min.js"></script>
   <script src="js/html5-qrcode.min.js"></script>
@@ -45,8 +45,15 @@
       <button class="chip" data-parent="cat_appliance" onclick="App.setFilter('cat_appliance')">🔌 家电</button>
       <button class="chip" data-parent="cat_rubber" onclick="App.setFilter('cat_rubber')">🛞 橡胶</button>
     </div>
+    <!-- P0: 地区切换（有真实地区报价时显示地区价，否则回退全国基准） -->
+    <div class="region-view-bar">
+      <span class="region-view-label">📍 查看地区</span>
+      <select id="region-view-select" onchange="App.setViewRegion(this.value)"></select>
+    </div>
     <!-- M1: 行情动态（ZZ91 公开元数据，仅涨跌方向，不含价格数字） -->
     <div id="market-events-card" style="display:none;"></div>
+    <!-- P1: 上游原料参考（真实原料/成品纸价，非废料回收价） -->
+    <div id="upstream-reference-card" style="display:none;"></div>
     <div id="price-list" class="price-list">
       <!-- 价格卡片由 JS 动态生成 -->
     </div>
@@ -337,6 +344,19 @@
     </div>
   </div>
 
+  <!-- ===== 弹窗：各地区报价 ===== -->
+  <div id="modal-regions" class="modal-overlay hidden">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 id="regions-modal-title">📍 各地区报价</h3>
+        <button class="close-btn" onclick="App.closeModal('modal-regions')">×</button>
+      </div>
+      <div class="modal-body" id="regions-modal-body" style="max-height:60vh;overflow-y:auto;">
+        <!-- 由 JS 生成 -->
+      </div>
+    </div>
+  </div>
+
   <!-- ===== 弹窗：二维码分享 ===== -->
   <div id="modal-share-qr" class="modal-overlay hidden">
     <div class="modal" style="max-width:380px;">
@@ -395,6 +415,6 @@
   <script src="js/export.js?v=1.0.4"></script>
   <script src="js/share.js?v=1.0.7"></script>
   <script src="js/ocr.js?v=1.0.6"></script>
-  <script src="js/app.js?v=1.0.9"></script>
+  <script src="js/app.js?v=1.1.0"></script>
 </body>
 </html>

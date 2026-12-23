@@ -2,11 +2,11 @@
  * Service Worker - 离线缓存
  * 缓存所有静态资源，断网时仍可使用
  */
-const CACHE_NAME = 'feipin-v1.0.9';
+const CACHE_NAME = 'feipin-v1.1.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './css/style.css?v=1.0.8',
+  './css/style.css?v=1.1.0',
   './js/db.js?v=1.0.4',
   './js/seed-data.js?v=1.0.4',
   './js/crawler.js?v=1.0.4',
@@ -15,11 +15,12 @@ const ASSETS_TO_CACHE = [
   './js/share.js?v=1.0.7',
   './js/qrcode.min.js',
   './js/html5-qrcode.min.js',
-  './js/app.js?v=1.0.9',
+  './js/app.js?v=1.1.0',
   './js/ocr.js?v=1.0.6',
   './manifest.json',
   './data/crawler-rules.json',
   './data/market-events.json',
+  './data/regional-prices.json',
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
 ];
 
@@ -75,7 +76,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // 规则文件与行情动态走网络优先，确保总是获取最新数据；离线时回落缓存
-  if (url.pathname.endsWith('crawler-rules.json') || url.pathname.endsWith('market-events.json')) {
+  if (url.pathname.endsWith('crawler-rules.json') || url.pathname.endsWith('market-events.json') || url.pathname.endsWith('regional-prices.json')) {
     event.respondWith(
       fetch(event.request)
         .then(response => {
