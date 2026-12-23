@@ -460,10 +460,12 @@ const App = (() => {
 
     // 统计远程JSON数据来源
     let remoteSources = [];
+    let remoteMeta = null;
     try {
       const resp = await fetch('./data/scraped-prices.json', { cache: 'no-store' });
       if (resp.ok) {
         const remote = await resp.json();
+        remoteMeta = remote.meta || null;
         // 统计每个品类来源
         const sourceSet = new Set();
         (remote.prices || []).forEach(p => {
@@ -481,11 +483,8 @@ const App = (() => {
           <div style="display:flex;flex-wrap:wrap;gap:4px;">
             ${remoteSources.map(s => {
               let cls = 'simulated';
-              if (s.includes('金投网')) cls = 'crawler';
-              else if (s.includes('生意社')) cls = 'crawler';
-              else if (s.includes('ZZ91')) cls = 'crawler';
-              else if (s.includes('绵阳') || s.includes('成都') || s.includes('修正')) cls = '';
-              else if (s.includes('推导')) cls = '';
+              if (s.includes('曲合网') || s.includes('金投网') || s.includes('生意社') || s.includes('ZZ91')) cls = 'crawler';
+              else if (s.includes('估算') || s.includes('修正') || s.includes('推导') || s.includes('参考')) cls = '';
               return `<span class="source-tag ${cls}" style="font-size:12px;">${s}</span>`;
             }).join('')}
           </div>
@@ -494,6 +493,14 @@ const App = (() => {
     }
 
     el.innerHTML = `
+      ${remoteMeta ? `
+      <div class="crawler-status-item" style="flex-direction:column;align-items:flex-start;">
+        <span class="label" style="margin-bottom:6px;">🧾 数据口径</span>
+        <span class="value" style="font-size:12px;line-height:1.5;">
+          近 ${remoteMeta.max_age_days} 天有效 · 丢弃过期 ${remoteMeta.stale_dropped} 条 · 上游参考 ${remoteMeta.upstream_reference_items} 条${remoteMeta.region_estimate ? ' · 地区系数为估算' : ''}
+        </span>
+        ${remoteMeta.data_notice ? `<span class="value" style="font-size:12px;line-height:1.5;opacity:.75;">${remoteMeta.data_notice}</span>` : ''}
+      </div>` : ''}
       <div class="crawler-status-item">
         <span class="label">上次更新</span>
         <span class="value">${lastCrawl ? new Date(lastCrawl).toLocaleString('zh-CN') : '从未'}</span>

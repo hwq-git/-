@@ -43,6 +43,18 @@ const DB = (() => {
     return dbInstance;
   }
 
+  // M0 统一数据层：所有价格记录带来源类型、地区类型、置信度与溯源字段
+  function normalizePriceRecord(item) {
+    const defaults = {
+      source_type: (item.source === 'user' || item.source === 'share') ? 'crowd' : 'api_meta',
+      region_kind: 'geo',
+      confidence: 1,
+      raw_ref: null,
+      needs_review: false,
+    };
+    return { ...defaults, ...item };
+  }
+
   // 通用：批量写入
   function bulkPut(storeName, items) {
     return new Promise((resolve, reject) => {
@@ -52,7 +64,7 @@ const DB = (() => {
       let count = 0;
       const total = items.length;
       items.forEach(item => {
-        try { store.put(item); count++; }
+        try { store.put(storeName === 'prices' ? normalizePriceRecord(item) : item); count++; }
         catch (e) { console.warn('[DB] put error:', e); }
       });
       tx.oncomplete = () => resolve(count);
@@ -89,7 +101,9 @@ const DB = (() => {
     return new Promise((resolve, reject) => {
       const db = getDB();
       const tx = db.transaction(storeName, 'readwrite');
-      const req = tx.objectStore(storeName).put(item);
+      const req = tx.objectStore(storeName).put(
+        storeName === 'prices' ? normalizePriceRecord(item) : item
+      );
       req.onsuccess = () => resolve(item);
       req.onerror = () => reject(req.error);
     });
@@ -162,6 +176,6 @@ const DB = (() => {
   return {
     init, bulkPut, getAll, get, put, deleteItem, getByIndex, clear,
     getLatestPrice, getPriceHistory, getSetting, setSetting,
-    STORES
+    normalizePriceRecord, STORES
   };
 })();

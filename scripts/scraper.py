@@ -30,6 +30,22 @@ REQUEST_TIMEOUT = 20  # 单个请求超时秒数
 MIN_DELAY = 2.0       # 站点间最小延迟秒数
 MAX_DELAY = 5.0       # 站点间最大延迟秒数
 MAX_RETRIES = 2       # 单站点最大重试次数
+MAX_AGE_DAYS = 7      # 只接受近 7 天的报价（按接口 time 字段判断）
+
+# 厂牌/产地类 region 关键词：这些不是地理地区
+BRAND_REGION_KEYWORDS = (
+    "国产", "进口", "石化", "化学", "化工", "巴斯夫", "杜邦", "奇美",
+    "金川", "弘景", "钰银", "万华", "燕山", "鲁西", "镇江", "美国", "德国", "台湾",
+)
+
+
+def classify_region(region: str) -> str:
+    """区分地理地区(geo)与厂牌/产地(brand)，供后续按地区展示使用。"""
+    r = (region or "").strip()
+    if not r or r in ("-", "undefined", "none"):
+        return "unknown"
+    return "brand" if any(k in r for k in BRAND_REGION_KEYWORDS) else "geo"
+
 
 # 随机 User-Agent 池
 USER_AGENTS = [
@@ -70,11 +86,13 @@ def apply_region_factors(prices: list, region_code: str = "sc_my") -> list:
             p["buy_price"] = round(p["buy_price"] * factor)
             p["sell_price"] = round(p["sell_price"] * factor)
             p["raw_avg_price"] = round(p.get("raw_avg_price", 0) * factor)
-            # 标记地区来源
+            # M0: 明确标注这是系数估算，不是当地真实成交价
+            p["region"] = region_name
+            p["region_kind"] = "geo"
+            p["region_estimate"] = True
             if "sources" in p:
-                p["region"] = region_name
                 if not any("绵阳" in s or "成都" in s or "四川" in s for s in p["sources"]):
-                    p["sources"].append(f"{region_name}地区修正")
+                    p["sources"].append(f"{region_name}地区系数修正（估算）")
     return prices
 
 
@@ -542,12 +560,18 @@ JINTOU_CATEGORY_MAP = {
     # 废镍类
     "纯镍废料": "metal_steel", "1#镍": "metal_steel", "低镍": "metal_steel",
 
-    # === other_ 前缀：废纸/塑料/玻璃/橡胶 ===
-    # 废纸类
+}
+
+# ==================== 上游原料/成品纸/化工品（仅作参考，不作废品回收价） ====================
+# M0 数据地基：other_ 通道返回的是原生塑料粒子、成品纸、橡胶原料与化工品报价，
+# 语义上不是废品站回收价。这里保留映射仅用于「上游参考」展示，
+# merge_results() 会过滤掉 source_type='upstream' 的记录，绝不混入中位数基准价。
+UPSTREAM_REFERENCE_MAP = {
+    # 成品纸类（纸厂出厂价，非废纸回收价）
     "废纸": "paper_hunhe", "瓦楞纸": "paper_waiboxhi", "箱板纸": "paper_zhixiang",
     "再生箱板纸": "paper_zhixiang", "白卡纸": "paper_baizhibian", "双胶纸": "paper_shuzhi",
 
-    # 废塑料类
+    # 原生塑料粒子/树脂（非废塑料回收价）
     "ABS": "plastic_abs", "PP": "plastic_pp", "PC": "plastic_pc",
     "PET": "plastic_pet", "PET聚酯瓶片": "plastic_pet", "PETG颗粒": "plastic_pet",
     "HDPE": "plastic_pe", "LDPE": "plastic_pe", "LLDPE": "plastic_pe", "PE": "plastic_pe",
@@ -557,13 +581,13 @@ JINTOU_CATEGORY_MAP = {
     "POM": "plastic_abs", "PA6": "plastic_abs", "PA66": "plastic_abs",
     "PMMA": "plastic_pc", "EVA": "plastic_pe", "PBT": "plastic_abs",
 
-    # 废橡胶类
+    # 橡胶原料与助剂（非废轮胎/废胶管回收价）
     "天然橡胶": "rubber_tire", "丁苯橡胶": "rubber_tire", "顺丁橡胶": "rubber_tire",
     "丁腈橡胶": "rubber_hose", "聚异丁烯橡胶": "rubber_tire",
     "硅橡胶": "rubber_hose", "室温硫化硅橡胶": "rubber_hose", "模具硅橡胶": "rubber_hose",
     "橡胶促进剂": "rubber_tire", "橡胶防老剂": "rubber_tire",
 
-    # 废玻璃类
+    # 玻璃与化工品（水玻璃=硅酸钠、钾明矾=化工品，均非废玻璃）
     "玻璃": "glass_flat", "水玻璃": "glass_flat", "防火玻璃用钾明矾": "glass_flat",
 }
 
@@ -589,15 +613,23 @@ def match_jintou_name(name: str) -> Optional[str]:
 
 
 def crawl_jintou_api(config: dict) -> dict:
-    """爬取金投网API - 双通道 (js_废金属 + other_废纸塑料橡胶玻璃)"""
+    """爬取曲合网(quheqihuo.com)大宗现货接口 - 双通道 (js_废金属 + other_上游原料)
+
+    M0 数据地基：保留 region/time 原始字段、按 time 过滤新鲜度、区分地理地区与厂牌，
+    并把 other_ 通道的上游原料/成品纸价标为 upstream，不进入废品价中位数。
+    """
     api_config = config.get("api_config", {})
     base_url = config.get("baseUrl", config.get("base_url", ""))
     batch_size = api_config.get("batch_size", 100)
+    max_age_days = api_config.get("max_age_days", MAX_AGE_DAYS)
+    stale_dropped = 0
+    upstream_count = 0
+    now_utc = datetime.now(timezone.utc)
 
     # 双通道配置
     channels = [
-        {"prefix": "js_", "range": [0, 1500], "desc": "废金属"},
-        {"prefix": "other_", "range": [0, 10000], "desc": "废纸/塑料/橡胶/玻璃"},
+        {"prefix": "js_", "range": [0, 1500], "desc": "废金属现货"},
+        {"prefix": "other_", "range": [0, 10000], "desc": "上游原料/成品纸（仅参考）"},
     ]
     # 允许JSON覆盖
     if api_config.get("channels"):
@@ -636,9 +668,29 @@ def crawl_jintou_api(config: dict) -> dict:
                     price_str = str(item.get("price", "0"))
                     change_str = str(item.get("change", "0"))
                     region = item.get("region", "")
-                    unit = item.get("unit", "元/吨")
+                    time_ms = item.get("time", 0) or 0
 
-                    cat_id = match_jintou_name(name)
+                    # 新鲜度过滤：丢弃超过 max_age_days 的历史归档报价
+                    if time_ms:
+                        try:
+                            age_days = (now_utc - datetime.fromtimestamp(time_ms / 1000, timezone.utc)).days
+                        except (ValueError, OSError, OverflowError):
+                            age_days = 0
+                        if age_days > max_age_days:
+                            stale_dropped += 1
+                            continue
+
+                    # other_ 通道为上游原料/成品纸价，只作参考，不作为废品回收价
+                    if prefix == "other_":
+                        source_type = "upstream"
+                        base_name = re.sub(r"[\(（][^)）]*[\)）]", "", name).strip()
+                        cat_id = (UPSTREAM_REFERENCE_MAP.get(name)
+                                  or UPSTREAM_REFERENCE_MAP.get(base_name)
+                                  or match_category(name))
+                    else:
+                        source_type = "market"
+                        cat_id = match_jintou_name(name)
+
                     if not cat_id:
                         continue
 
@@ -651,6 +703,9 @@ def crawl_jintou_api(config: dict) -> dict:
                     except ValueError:
                         change = 0.0
 
+                    if source_type == "upstream":
+                        upstream_count += 1
+
                     full_name = f"{name}({region})" if region else name
                     all_results.append({
                         "category_id": cat_id,
@@ -660,7 +715,11 @@ def crawl_jintou_api(config: dict) -> dict:
                         "sell_price": round(price * 1.01),
                         "raw_price": price,
                         "change": change,
-                        "source_detail": "金投网",
+                        "source_detail": "曲合网" if source_type == "market" else "上游原料价（参考）",
+                        "source_type": source_type,
+                        "time_ms": time_ms,
+                        "region": region,
+                        "region_kind": classify_region(region),
                         "date_text": region,
                     })
                 channel_fetched += len(items)
@@ -677,7 +736,7 @@ def crawl_jintou_api(config: dict) -> dict:
             matched = len([r for r in all_results if r.get("_channel") == prefix]) if False else len(all_results)
             print(f"     ✅ {channel_fetched} 条")
 
-    name = config.get("name", config.get("website_name", "金投网"))
+    name = config.get("name", config.get("website_name", "曲合网"))
     log = {
         "website_name": name,
         "status": "success" if all_results else "failed",
@@ -689,15 +748,20 @@ def crawl_jintou_api(config: dict) -> dict:
         "parse_errors": 0,
         "duration_ms": 0,
         "crawled_at": datetime.now(timezone.utc).isoformat(),
+        "max_age_days": max_age_days,
+        "stale_dropped": stale_dropped,
+        "upstream_count": upstream_count,
     }
 
     if all_results:
         log["results"] = all_results
-        # 统计各品类数量
         from collections import Counter
-        cat_counts = Counter(r["category_id"] for r in all_results)
-        cat_summary = ", ".join(f"{CATEGORY_NAMES.get(k,k)}:{v}" for k,v in cat_counts.most_common())
-        print(f"     ✅ 总计 {len(all_results)} 条匹配 ({cat_summary})")
+        cat_counts = Counter(r["category_id"] for r in all_results if r["source_type"] == "market")
+        print(f"     ✅ 总计 {len(all_results)} 条匹配：废金属现货 {sum(cat_counts.values())} 条，"
+              f"上游参考 {upstream_count} 条，丢弃过期 {stale_dropped} 条")
+        if cat_counts:
+            cat_summary = ", ".join(f"{CATEGORY_NAMES.get(k,k)}:{v}" for k,v in cat_counts.most_common())
+            print(f"     📦 废金属品类分布: {cat_summary}")
     else:
         print(f"     ❌ {total_fetched} 条数据但无可匹配品类")
 
@@ -1102,6 +1166,9 @@ def merge_results(all_logs: list) -> list:
         if log["status"] != "success":
             continue
         for r in log.get("results", []):
+            # M0: 上游原料/成品纸参考价不进入废品回收价中位数
+            if r.get("source_type") == "upstream":
+                continue
             cat_id = r["category_id"]
             if cat_id not in by_category:
                 by_category[cat_id] = {
@@ -1141,6 +1208,7 @@ def merge_results(all_logs: list) -> list:
             "raw_avg_price": round(median_price),
             "sample_count": n,
             "sources": data["sources"],
+            "source_type": "market",
             "scraped_at": datetime.now(timezone.utc).isoformat(),
         })
 
@@ -1372,6 +1440,22 @@ def main():
             print(f"   📍 应用地区价格系数: {region_name} ({region_code})")
             prices = apply_region_factors(prices, region_code)
 
+    # M0: 为所有价格记录补齐统一数据层字段（含模拟/推导品类）
+    for p in prices:
+        src = str(p.get("sources", ""))
+        if "模拟" in src:
+            p["source_type"] = "simulated"
+            p["confidence"] = 0.3
+        elif "推导" in src:
+            p["source_type"] = "derived"
+            p["confidence"] = 0.5
+        else:
+            p["source_type"] = "market"
+            p["confidence"] = 0.9
+        p.setdefault("region_kind", "geo")
+        p.setdefault("raw_ref", None)
+        p["needs_review"] = p["source_type"] in ("simulated", "derived")
+
     # 统计来源
     n_real = len([p for p in prices if "推导" not in str(p.get("sources","")) and "模拟" not in str(p.get("sources",""))])
     n_derived = len([p for p in prices if "推导" in str(p.get("sources",""))])
@@ -1390,6 +1474,28 @@ def main():
     print(f"   最终品类: {len(prices)} ({data_source})")
 
     # 4. 输出到文件
+    # M0: 收集上游原料/成品纸参考条目，单独存放，不混入 prices
+    upstream_items = []
+    seen_upstream = set()
+    for log in all_logs:
+        for r in log.get("results", []):
+            if r.get("source_type") != "upstream":
+                continue
+            key = (r.get("name"), r.get("region"), r.get("raw_price"))
+            if key in seen_upstream:
+                continue
+            seen_upstream.add(key)
+            upstream_items.append({
+                "name": r.get("name"),
+                "category_id": r.get("category_id"),
+                "region": r.get("region"),
+                "region_kind": r.get("region_kind"),
+                "price": r.get("raw_price"),
+                "time_ms": r.get("time_ms"),
+                "source_detail": r.get("source_detail"),
+            })
+    upstream_items.sort(key=lambda x: x.get("time_ms") or 0, reverse=True)
+
     output = {
         "version": rules.get("version", "1.0.0"),
         "scraped_at": datetime.now(timezone.utc).isoformat(),
@@ -1398,7 +1504,15 @@ def main():
         "success_sites": success_count,
         "total_sites": len(sites),
         "data_source": data_source,
+        "meta": {
+            "max_age_days": max([log.get("max_age_days", MAX_AGE_DAYS) for log in all_logs], default=MAX_AGE_DAYS),
+            "stale_dropped": sum(log.get("stale_dropped", 0) for log in all_logs),
+            "upstream_reference_items": len(upstream_items),
+            "region_estimate": region_code is not None,
+            "data_notice": "js_ 通道为废金属现货基准价（非回收站收购价）；other_ 通道为上游原料/成品纸价，仅作参考，不计入价格中位数。",
+        },
         "prices": prices,
+        "upstream_reference": upstream_items[:200],
         "logs": [
             {
                 "website_name": log["website_name"],

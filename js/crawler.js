@@ -536,27 +536,39 @@ const Crawler = (() => {
 
         console.log(`[Crawler] ✅ 从 ${src} 获取 ${data.prices.length} 条价格`);
 
-        // 入库 —— 根据 sources 字段区分真实爬取 vs 模拟补齐
+        // M0: 保存服务端数据口径说明，供状态栏展示
+        if (data.meta) await DB.setSetting('remote_data_meta', data.meta);
+
+        // 入库 —— 区分真实爬取 / 模拟补齐 / 系数估算，上游参考价不入库
         const now = new Date().toISOString();
-        const records = data.prices.map(p => {
-          const sources = p.sources || [];
-          const isSimulated = sources.some(s => s.includes('模拟')) || (p.sample_count || 0) <= 1;
-          const realSource = sources.filter(s => !s.includes('模拟'))[0] || '未知来源';
-          const sampleCount = p.sample_count || 1;
-          return {
-            id: `remote_${p.category_id}_${now}`,
-            category_id: p.category_id,
-            buy_price: p.buy_price,
-            sell_price: p.sell_price,
-            region_code: regionCode,
-            source: isSimulated ? 'simulated' : 'crawler',
-            source_detail: isSimulated
-              ? '行情参考价（模拟）'
-              : `${realSource} · ${sampleCount}样本`,
-            recorded_at: now,
-            created_at: now,
-          };
-        });
+        const records = data.prices
+          .filter(p => p.source_type !== 'upstream')
+          .map(p => {
+            const sources = p.sources || [];
+            const isSimulated = p.source_type === 'simulated' || sources.some(s => s.includes('模拟')) || (p.sample_count || 0) <= 1;
+            const isEstimate = sources.some(s => s.includes('估算')) || !!p.region_estimate;
+            const realSource = sources.filter(s => !s.includes('模拟') && !s.includes('估算'))[0] || '未知来源';
+            const sampleCount = p.sample_count || 1;
+            return {
+              id: `remote_${p.category_id}_${now}`,
+              category_id: p.category_id,
+              buy_price: p.buy_price,
+              sell_price: p.sell_price,
+              region_code: regionCode,
+              source: isSimulated ? 'simulated' : 'crawler',
+              source_detail: isSimulated
+                ? '行情参考价（模拟）'
+                : `${realSource} · ${sampleCount}样本 · 现货基准${isEstimate ? ' · 地区系数估算' : ''}`,
+              source_type: p.source_type || (isSimulated ? 'simulated' : 'api_meta'),
+              region_kind: p.region_kind || 'geo',
+              confidence: typeof p.confidence === 'number' ? p.confidence : (isSimulated ? 0.3 : (isEstimate ? 0.6 : 0.9)),
+              raw_ref: p.raw_ref || null,
+              needs_review: p.needs_review ?? isSimulated,
+              region_estimate: !!p.region_estimate,
+              recorded_at: now,
+              created_at: now,
+            };
+          });
 
         await DB.bulkPut('prices', records);
         allResults.push(...records);

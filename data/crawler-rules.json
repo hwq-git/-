@@ -3,14 +3,15 @@
   "updated_at": "2026-07-28T22:30:00+08:00",
   "sites": [
     {
-      "name": "金投网-废品行情",
+      "name": "曲合网-废金属现货",
       "type": "jintou_api",
       "baseUrl": "https://www.quheqihuo.com/api/dz/ajax/data_by_ids.html",
-      "description": "金投网实时废品价格API，双通道：js_废金属 + other_废纸/塑料/橡胶/玻璃",
+      "description": "曲合网(quheqihuo.com)大宗商品现货接口；js_ 通道为分地区废金属现货基准价（非回收站收购价），other_ 通道为上游原料/成品纸价，仅作参考",
       "intervalMinutes": 120,
       "enabled": true,
       "api_config": {
         "batch_size": 100,
+        "max_age_days": 7,
         "channels": [
           {"prefix": "js_", "range": [0, 1500], "desc": "废金属"},
           {"prefix": "other_", "range": [0, 10000], "desc": "废纸/塑料/橡胶/玻璃"}
@@ -139,6 +140,7 @@
     "sc_my": {
       "name": "四川绵阳",
       "code": "sc_my",
+      "region_kind": "geo",
       "parent": "sichuan",
       "description": "四川绵阳地区废品回收价格",
       "adjustment_factors": {
@@ -178,6 +180,7 @@
     "sc_cd": {
       "name": "四川成都",
       "code": "sc_cd",
+      "region_kind": "geo",
       "parent": "sichuan",
       "description": "四川成都地区废品回收价格",
       "adjustment_factors": {
