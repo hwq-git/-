@@ -1,10 +1,10 @@
 {
-  "scraped_at": "2026-12-23T07:21:00.675302+00:00",
+  "scraped_at": "2026-12-23T15:40:24.487156+00:00",
   "meta": {
     "max_age_days": 7,
     "category_count": 7,
     "region_count": 69,
-    "entry_count": 151,
+    "entry_count": 159,
     "data_notice": "按品类×地理地区聚合的近 7 天真实报价中位数（曲合网废金属现货基准，非回收站收购价）；厂牌/产地已剔除。"
   },
   "by_category": {
@@ -13,10 +13,10 @@
       "regions": [
         {
           "region": "佛山",
-          "buy_price": 15084,
-          "sell_price": 15706,
-          "raw_avg_price": 15550,
-          "sample_count": 12,
+          "buy_price": 17848,
+          "sell_price": 18584,
+          "raw_avg_price": 18400,
+          "sample_count": 25,
           "date": "2026-12-22"
         },
         {
@@ -162,10 +162,10 @@
       "regions": [
         {
           "region": "佛山",
-          "buy_price": 74593,
-          "sell_price": 77669,
-          "raw_avg_price": 76900,
-          "sample_count": 23,
+          "buy_price": 74836,
+          "sell_price": 77922,
+          "raw_avg_price": 77150,
+          "sample_count": 35,
           "date": "2026-12-22"
         },
         {
@@ -198,6 +198,14 @@
           "sell_price": 82214,
           "raw_avg_price": 81400,
           "sample_count": 9,
+          "date": "2026-12-22"
+        },
+        {
+          "region": "天津",
+          "buy_price": 75563,
+          "sell_price": 78679,
+          "raw_avg_price": 77900,
+          "sample_count": 7,
           "date": "2026-12-22"
         },
         {
@@ -293,14 +301,6 @@
           "buy_price": 76388,
           "sell_price": 79538,
           "raw_avg_price": 78750,
-          "sample_count": 5,
-          "date": "2026-12-22"
-        },
-        {
-          "region": "天津",
-          "buy_price": 76000,
-          "sell_price": 79134,
-          "raw_avg_price": 78350,
           "sample_count": 5,
           "date": "2026-12-22"
         },
@@ -1218,10 +1218,74 @@
           "date": "2026-12-22"
         },
         {
+          "region": "佛山",
+          "buy_price": 20006,
+          "sell_price": 20831,
+          "raw_avg_price": 20625,
+          "sample_count": 4,
+          "date": "2026-12-22"
+        },
+        {
+          "region": "天津",
+          "buy_price": 23804,
+          "sell_price": 24785,
+          "raw_avg_price": 24540,
+          "sample_count": 3,
+          "date": "2026-12-22"
+        },
+        {
+          "region": "广东清远",
+          "buy_price": 23901,
+          "sell_price": 24886,
+          "raw_avg_price": 24640,
+          "sample_count": 3,
+          "date": "2026-12-22"
+        },
+        {
+          "region": "江苏",
+          "buy_price": 24231,
+          "sell_price": 25230,
+          "raw_avg_price": 24980,
+          "sample_count": 3,
+          "date": "2026-12-22"
+        },
+        {
+          "region": "浙江",
+          "buy_price": 24085,
+          "sell_price": 25078,
+          "raw_avg_price": 24830,
+          "sample_count": 3,
+          "date": "2026-12-22"
+        },
+        {
+          "region": "山东临沂",
+          "buy_price": 18454,
+          "sell_price": 19216,
+          "raw_avg_price": 19025,
+          "sample_count": 2,
+          "date": "2026-12-22"
+        },
+        {
+          "region": "四川成都",
+          "buy_price": 16199,
+          "sell_price": 16867,
+          "raw_avg_price": 16700,
+          "sample_count": 1,
+          "date": "2026-12-22"
+        },
+        {
           "region": "广西",
           "buy_price": 23828,
           "sell_price": 24811,
           "raw_avg_price": 24565,
+          "sample_count": 1,
+          "date": "2026-12-22"
+        },
+        {
+          "region": "河北保定",
+          "buy_price": 16150,
+          "sell_price": 16816,
+          "raw_avg_price": 16650,
           "sample_count": 1,
           "date": "2026-12-22"
         },
@@ -1275,20 +1339,15 @@
       "metal_copper",
       "metal_iron",
       "metal_lead",
-      "metal_steel"
+      "metal_steel",
+      "metal_zinc"
     ],
     "山东临沂": [
       "metal_aluminum",
       "metal_copper",
       "metal_iron",
       "metal_lead",
-      "metal_steel"
-    ],
-    "广西": [
-      "metal_copper",
-      "metal_iron",
-      "metal_lead",
-      "metal_tin",
+      "metal_steel",
       "metal_zinc"
     ],
     "江苏": [
@@ -1296,7 +1355,22 @@
       "metal_copper",
       "metal_iron",
       "metal_lead",
-      "metal_steel"
+      "metal_steel",
+      "metal_zinc"
+    ],
+    "天津": [
+      "metal_aluminum",
+      "metal_copper",
+      "metal_iron",
+      "metal_steel",
+      "metal_zinc"
+    ],
+    "广西": [
+      "metal_copper",
+      "metal_iron",
+      "metal_lead",
+      "metal_tin",
+      "metal_zinc"
     ],
     "河南": [
       "metal_aluminum",
@@ -1318,12 +1392,6 @@
       "metal_iron",
       "metal_lead"
     ],
-    "天津": [
-      "metal_aluminum",
-      "metal_copper",
-      "metal_iron",
-      "metal_steel"
-    ],
     "安徽": [
       "metal_copper",
       "metal_iron",
@@ -1342,11 +1410,23 @@
       "metal_iron",
       "metal_lead"
     ],
+    "广东清远": [
+      "metal_aluminum",
+      "metal_copper",
+      "metal_iron",
+      "metal_zinc"
+    ],
     "江西": [
       "metal_aluminum",
       "metal_copper",
       "metal_iron",
       "metal_steel"
+    ],
+    "河北保定": [
+      "metal_aluminum",
+      "metal_copper",
+      "metal_steel",
+      "metal_zinc"
     ],
     "贵州": [
       "metal_aluminum",
@@ -1364,12 +1444,12 @@
       "metal_iron",
       "metal_steel"
     ],
-    "山东济南": [
-      "metal_aluminum",
+    "四川成都": [
       "metal_copper",
-      "metal_iron"
+      "metal_iron",
+      "metal_zinc"
     ],
-    "广东清远": [
+    "山东济南": [
       "metal_aluminum",
       "metal_copper",
       "metal_iron"
@@ -1379,10 +1459,10 @@
       "metal_iron",
       "metal_lead"
     ],
-    "河北保定": [
-      "metal_aluminum",
-      "metal_copper",
-      "metal_steel"
+    "浙江": [
+      "metal_lead",
+      "metal_steel",
+      "metal_zinc"
     ],
     "湖北": [
       "metal_aluminum",
@@ -1408,15 +1488,7 @@
       "metal_copper",
       "metal_iron"
     ],
-    "四川成都": [
-      "metal_copper",
-      "metal_iron"
-    ],
     "广东": [
-      "metal_lead",
-      "metal_steel"
-    ],
-    "浙江": [
       "metal_lead",
       "metal_steel"
     ],

@@ -1,6 +1,6 @@
 {
   "version": "3.0.0",
-  "generated_at": "2026-12-23T07:21:00.665463+00:00",
+  "generated_at": "2026-12-23T15:40:24.473971+00:00",
   "source": {
     "name": "ZZ91再生网 报价列表（公开元数据）",
     "url": "https://jiage.zz91.com/pc/api_pricelist.html",
@@ -14,17 +14,61 @@
     "stale_dropped": 1,
     "vip_locked": 0,
     "max_age_days": 3,
-    "events": 113,
-    "up": 21,
+    "events": 114,
+    "up": 22,
     "down": 20,
     "same": 72,
-    "geo_regions": 48,
-    "brand_or_other_areas": 28,
+    "geo_regions": 47,
+    "brand_or_other_areas": 31,
     "latest_postdate": "2026-12-23",
     "price_locked": true,
     "notice": "仅采集 ZZ91 公开报价元数据（品名/地区/日期/涨跌方向），价格对非会员锁闭；本文件不含价格数字，也不参与基准价计算。"
   },
   "events": [
+    {
+      "id": "zz91_2672732",
+      "priceid": 2672732,
+      "category_id": 922,
+      "category_name": "废铝企业报价",
+      "scope": "recycled",
+      "label": "易拉罐(干净无杂无水无铁)",
+      "spec": "干净无杂无水无铁",
+      "area": "安徽鹏翔铝业",
+      "region_kind": "brand",
+      "parent_type_name": "企业报价",
+      "postdate": "2026-12-23",
+      "qushi_type": "down",
+      "qushi": -400.0,
+      "qushi_lv": "-2.82%",
+      "qushi_lv_value": -2.82,
+      "unit": "元/吨",
+      "title": "12月23日安徽鹏翔铝业废铝企业价格",
+      "source_type": "api_meta",
+      "confidence": 0.9,
+      "needs_review": false
+    },
+    {
+      "id": "zz91_2672748",
+      "priceid": 2672748,
+      "category_id": 922,
+      "category_name": "废铝企业报价",
+      "scope": "recycled",
+      "label": "6082白料",
+      "spec": "",
+      "area": "江西保太",
+      "region_kind": "geo",
+      "parent_type_name": "企业报价",
+      "postdate": "2026-12-23",
+      "qushi_type": "down",
+      "qushi": -400.0,
+      "qushi_lv": "-2.42%",
+      "qushi_lv_value": -2.42,
+      "unit": "元/吨",
+      "title": "12月23日江西保太废铝企业价格",
+      "source_type": "api_meta",
+      "confidence": 0.9,
+      "needs_review": false
+    },
     {
       "id": "zz91_2022191",
       "priceid": 2022191,
@@ -65,28 +109,6 @@
       "qushi_lv_value": -1.96,
       "unit": "",
       "title": "12月23日重庆废铝价格",
-      "source_type": "api_meta",
-      "confidence": 0.9,
-      "needs_review": false
-    },
-    {
-      "id": "zz91_2672748",
-      "priceid": 2672748,
-      "category_id": 922,
-      "category_name": "废铝企业报价",
-      "scope": "recycled",
-      "label": "6082白料",
-      "spec": "",
-      "area": "江西保太",
-      "region_kind": "geo",
-      "parent_type_name": "企业报价",
-      "postdate": "2026-12-23",
-      "qushi_type": "down",
-      "qushi": -300.0,
-      "qushi_lv": "-1.82%",
-      "qushi_lv_value": -1.82,
-      "unit": "元/吨",
-      "title": "12月23日江西保太废铝企业价格",
       "source_type": "api_meta",
       "confidence": 0.9,
       "needs_review": false
@@ -136,23 +158,23 @@
       "needs_review": false
     },
     {
-      "id": "zz91_2672732",
-      "priceid": 2672732,
-      "category_id": 922,
-      "category_name": "废铝企业报价",
+      "id": "zz91_1553133",
+      "priceid": 1553133,
+      "category_id": 1369,
+      "category_name": "钢厂废钢报价",
       "scope": "recycled",
-      "label": "易拉罐(干净无杂无水无铁)",
-      "spec": "干净无杂无水无铁",
-      "area": "安徽鹏翔铝业",
-      "region_kind": "brand",
-      "parent_type_name": "企业报价",
+      "label": "普通铁屑",
+      "spec": "",
+      "area": "广西壮族·防城港",
+      "region_kind": "geo",
+      "parent_type_name": "钢厂废钢报价",
       "postdate": "2026-12-23",
-      "qushi_type": "down",
-      "qushi": -200.0,
-      "qushi_lv": "-1.41%",
-      "qushi_lv_value": -1.41,
-      "unit": "元/吨",
-      "title": "12月23日安徽鹏翔铝业废铝企业价格",
+      "qushi_type": "up",
+      "qushi": 20.0,
+      "qushi_lv": "+1.37%",
+      "qushi_lv_value": 1.37,
+      "unit": "",
+      "title": "12月23日福城(广西壮族·防城港)钢厂价格",
       "source_type": "api_meta",
       "confidence": 0.9,
       "needs_review": false
@@ -171,8 +193,8 @@
       "postdate": "2026-12-23",
       "qushi_type": "down",
       "qushi": -200.0,
-      "qushi_lv": "-1.27%",
-      "qushi_lv_value": -1.27,
+      "qushi_lv": "-1.28%",
+      "qushi_lv_value": -1.28,
       "unit": "元/吨",
       "title": "12月23日废铝价格(安徽拓新铝业)",
       "source_type": "api_meta",
@@ -400,6 +422,28 @@
       "needs_review": false
     },
     {
+      "id": "zz91_2722622",
+      "priceid": 2722622,
+      "category_id": 608,
+      "category_name": "废铝",
+      "scope": "recycled",
+      "label": "光亮铝线",
+      "spec": "",
+      "area": "汨罗",
+      "region_kind": "geo",
+      "parent_type_name": "全国各地价格",
+      "postdate": "2026-12-23",
+      "qushi_type": "up",
+      "qushi": 100.0,
+      "qushi_lv": "+0.61%",
+      "qushi_lv_value": 0.61,
+      "unit": "",
+      "title": "12月23日湖南汨罗废铝价格",
+      "source_type": "api_meta",
+      "confidence": 0.9,
+      "needs_review": false
+    },
+    {
       "id": "zz91_2672722",
       "priceid": 2672722,
       "category_id": 921,
@@ -532,36 +576,36 @@
       "needs_review": false
     },
     {
-      "id": "zz91_2722519",
-      "priceid": 2722519,
+      "id": "zz91_2722615",
+      "priceid": 2722615,
       "category_id": 615,
       "category_name": "废不锈钢",
       "scope": "recycled",
       "label": "304回炉边料",
       "spec": "",
-      "area": "临沂",
+      "area": "南昌",
       "region_kind": "geo",
       "parent_type_name": "全国各地价格",
       "postdate": "2026-12-23",
       "qushi_type": "up",
       "qushi": 20.0,
-      "qushi_lv": "+0.24%",
-      "qushi_lv_value": 0.24,
+      "qushi_lv": "+0.26%",
+      "qushi_lv_value": 0.26,
       "unit": "",
-      "title": "12月23日山东临沂废不锈钢价格",
+      "title": "12月23日南昌废不锈钢价格",
       "source_type": "api_meta",
       "confidence": 0.9,
       "needs_review": false
     },
     {
-      "id": "zz91_2722520",
-      "priceid": 2722520,
+      "id": "zz91_2722618",
+      "priceid": 2722618,
       "category_id": 615,
       "category_name": "废不锈钢",
       "scope": "recycled",
       "label": "304回炉边料",
       "spec": "",
-      "area": "天津",
+      "area": "江西",
       "region_kind": "geo",
       "parent_type_name": "全国各地价格",
       "postdate": "2026-12-23",
@@ -570,20 +614,20 @@
       "qushi_lv": "+0.24%",
       "qushi_lv_value": 0.24,
       "unit": "",
-      "title": "12月23日天津废不锈钢价格",
+      "title": "12月23日江西九江废不锈钢价格",
       "source_type": "api_meta",
       "confidence": 0.9,
       "needs_review": false
     },
     {
-      "id": "zz91_2722522",
-      "priceid": 2722522,
+      "id": "zz91_2722619",
+      "priceid": 2722619,
       "category_id": 615,
       "category_name": "废不锈钢",
       "scope": "recycled",
       "label": "304回炉边料",
       "spec": "",
-      "area": "宁波",
+      "area": "湖南",
       "region_kind": "geo",
       "parent_type_name": "全国各地价格",
       "postdate": "2026-12-23",
@@ -592,7 +636,7 @@
       "qushi_lv": "+0.24%",
       "qushi_lv_value": 0.24,
       "unit": "",
-      "title": "12月23日宁波废不锈钢价格",
+      "title": "12月23日湖南常德废不锈钢价格",
       "source_type": "api_meta",
       "confidence": 0.9,
       "needs_review": false
@@ -620,28 +664,6 @@
       "needs_review": false
     },
     {
-      "id": "zz91_1553219",
-      "priceid": 1553219,
-      "category_id": 1369,
-      "category_name": "钢厂废钢报价",
-      "scope": "recycled",
-      "label": "二级剪切料(≥2≤800×600)",
-      "spec": "≥2≤800×600",
-      "area": "内蒙古·赤峰",
-      "region_kind": "geo",
-      "parent_type_name": "钢厂废钢报价",
-      "postdate": "2026-12-23",
-      "qushi_type": "up",
-      "qushi": 5.0,
-      "qushi_lv": "+0.24%",
-      "qushi_lv_value": 0.24,
-      "unit": "",
-      "title": "12月23日中唐特钢(内蒙古·赤峰)钢厂价格",
-      "source_type": "api_meta",
-      "confidence": 0.9,
-      "needs_review": false
-    },
-    {
       "id": "zz91_2722310",
       "priceid": 2722310,
       "category_id": 609,
@@ -664,14 +686,14 @@
       "needs_review": false
     },
     {
-      "id": "zz91_2722521",
-      "priceid": 2722521,
+      "id": "zz91_2722616",
+      "priceid": 2722616,
       "category_id": 615,
       "category_name": "废不锈钢",
       "scope": "recycled",
       "label": "304回炉边料",
       "spec": "",
-      "area": "清远",
+      "area": "唐山",
       "region_kind": "geo",
       "parent_type_name": "全国各地价格",
       "postdate": "2026-12-23",
@@ -680,29 +702,29 @@
       "qushi_lv": "+0.23%",
       "qushi_lv_value": 0.23,
       "unit": "",
-      "title": "12月23日广东清远废不锈钢价格",
+      "title": "12月23日唐山废不锈钢价格",
       "source_type": "api_meta",
       "confidence": 0.9,
       "needs_review": false
     },
     {
-      "id": "zz91_2722534",
-      "priceid": 2722534,
+      "id": "zz91_2722617",
+      "priceid": 2722617,
       "category_id": 615,
       "category_name": "废不锈钢",
       "scope": "recycled",
       "label": "304回炉边料",
       "spec": "",
-      "area": "潍坊",
+      "area": "保定",
       "region_kind": "geo",
       "parent_type_name": "全国各地价格",
       "postdate": "2026-12-23",
       "qushi_type": "up",
       "qushi": 20.0,
-      "qushi_lv": "+0.22%",
-      "qushi_lv_value": 0.22,
+      "qushi_lv": "+0.23%",
+      "qushi_lv_value": 0.23,
       "unit": "",
-      "title": "12月23日山东潍坊废不锈钢价格",
+      "title": "12月23日保定废不锈钢价格",
       "source_type": "api_meta",
       "confidence": 0.9,
       "needs_review": false
@@ -1324,28 +1346,6 @@
       "needs_review": false
     },
     {
-      "id": "zz91_2722144",
-      "priceid": 2722144,
-      "category_id": 608,
-      "category_name": "废铝",
-      "scope": "recycled",
-      "label": "机件生铝(含铁6-8%)(含铁6-8%广东清远)",
-      "spec": "含铁6-8%广东清远",
-      "area": "清远",
-      "region_kind": "geo",
-      "parent_type_name": "全国各地价格",
-      "postdate": "2026-12-23",
-      "qushi_type": "same",
-      "qushi": 0.0,
-      "qushi_lv": "0.0%",
-      "qushi_lv_value": 0.0,
-      "unit": "元/吨",
-      "title": "12月23日清远废铝价格",
-      "source_type": "api_meta",
-      "confidence": 0.9,
-      "needs_review": false
-    },
-    {
       "id": "zz91_2722507",
       "priceid": 2722507,
       "category_id": 611,
@@ -1852,6 +1852,50 @@
       "needs_review": false
     },
     {
+      "id": "zz91_1553058",
+      "priceid": 1553058,
+      "category_id": 1369,
+      "category_name": "钢厂废钢报价",
+      "scope": "recycled",
+      "label": "剪切包块\n2.0(≥2≤1600)",
+      "spec": "≥2≤1600",
+      "area": "河北·石家庄",
+      "region_kind": "geo",
+      "parent_type_name": "钢厂废钢报价",
+      "postdate": "2026-12-23",
+      "qushi_type": "same",
+      "qushi": 0.0,
+      "qushi_lv": "0.0%",
+      "qushi_lv_value": 0.0,
+      "unit": "",
+      "title": "12月23日石钢(河北·石家庄)钢厂价格",
+      "source_type": "api_meta",
+      "confidence": 0.9,
+      "needs_review": false
+    },
+    {
+      "id": "zz91_2702708",
+      "priceid": 2702708,
+      "category_id": 1362,
+      "category_name": "再生塑料",
+      "scope": "recycled",
+      "label": "大蓝桶破碎(吹塑、管材)",
+      "spec": "吹塑、管材",
+      "area": "江苏",
+      "region_kind": "geo",
+      "parent_type_name": "市场价",
+      "postdate": "2026-12-23",
+      "qushi_type": "same",
+      "qushi": 0.0,
+      "qushi_lv": "0.0%",
+      "qushi_lv_value": 0.0,
+      "unit": "",
+      "title": "12月23日江苏再生PE低压价格",
+      "source_type": "api_meta",
+      "confidence": 0.9,
+      "needs_review": false
+    },
+    {
       "id": "zz91_2019375",
       "priceid": 2019375,
       "category_id": 1362,
@@ -2067,28 +2111,6 @@
       "qushi_lv_value": 0.0,
       "unit": "元/吨",
       "title": "12月23日广东揭阳聚氯乙烯(PVC)价格",
-      "source_type": "api_meta",
-      "confidence": 0.9,
-      "needs_review": false
-    },
-    {
-      "id": "zz91_2536757",
-      "priceid": 2536757,
-      "category_id": 1362,
-      "category_name": "再生塑料",
-      "scope": "recycled",
-      "label": "白透明一级破碎(再生PP)",
-      "spec": "再生PP",
-      "area": "陕西",
-      "region_kind": "geo",
-      "parent_type_name": "市场价",
-      "postdate": "2026-12-23",
-      "qushi_type": "same",
-      "qushi": 0.0,
-      "qushi_lv": "0.0%",
-      "qushi_lv_value": 0.0,
-      "unit": "元/吨",
-      "title": "12月23日陕西聚丙烯(PP)价格",
       "source_type": "api_meta",
       "confidence": 0.9,
       "needs_review": false
@@ -2527,6 +2549,18 @@
         "region_kind": "geo"
       },
       {
+        "label": "普通铁屑",
+        "area": "广西壮族·防城港",
+        "category_name": "钢厂废钢报价",
+        "category_id": 1369,
+        "postdate": "2026-12-23",
+        "qushi_type": "up",
+        "qushi_lv": "+1.37%",
+        "qushi_lv_value": 1.37,
+        "title": "12月23日福城(广西壮族·防城港)钢厂价格",
+        "region_kind": "geo"
+      },
+      {
         "label": "电动车电瓶",
         "area": "广东",
         "category_name": "废电瓶",
@@ -2536,6 +2570,18 @@
         "qushi_lv": "+1.23%",
         "qushi_lv_value": 1.23,
         "title": "12月23日广东废电瓶市场价格",
+        "region_kind": "geo"
+      },
+      {
+        "label": "光亮铝线",
+        "area": "汨罗",
+        "category_name": "废铝",
+        "category_id": 608,
+        "postdate": "2026-12-23",
+        "qushi_type": "up",
+        "qushi_lv": "+0.61%",
+        "qushi_lv_value": 0.61,
+        "title": "12月23日湖南汨罗废铝价格",
         "region_kind": "geo"
       },
       {
@@ -2588,54 +2634,54 @@
       },
       {
         "label": "304回炉边料",
-        "area": "临沂",
+        "area": "南昌",
         "category_name": "废不锈钢",
         "category_id": 615,
         "postdate": "2026-12-23",
         "qushi_type": "up",
-        "qushi_lv": "+0.24%",
-        "qushi_lv_value": 0.24,
-        "title": "12月23日山东临沂废不锈钢价格",
+        "qushi_lv": "+0.26%",
+        "qushi_lv_value": 0.26,
+        "title": "12月23日南昌废不锈钢价格",
         "region_kind": "geo"
       },
       {
         "label": "304回炉边料",
-        "area": "天津",
+        "area": "江西",
         "category_name": "废不锈钢",
         "category_id": 615,
         "postdate": "2026-12-23",
         "qushi_type": "up",
         "qushi_lv": "+0.24%",
         "qushi_lv_value": 0.24,
-        "title": "12月23日天津废不锈钢价格",
-        "region_kind": "geo"
-      },
-      {
-        "label": "304回炉边料",
-        "area": "宁波",
-        "category_name": "废不锈钢",
-        "category_id": 615,
-        "postdate": "2026-12-23",
-        "qushi_type": "up",
-        "qushi_lv": "+0.24%",
-        "qushi_lv_value": 0.24,
-        "title": "12月23日宁波废不锈钢价格",
-        "region_kind": "geo"
-      },
-      {
-        "label": "二级剪切料(≥2≤800×600)",
-        "area": "内蒙古·赤峰",
-        "category_name": "钢厂废钢报价",
-        "category_id": 1369,
-        "postdate": "2026-12-23",
-        "qushi_type": "up",
-        "qushi_lv": "+0.24%",
-        "qushi_lv_value": 0.24,
-        "title": "12月23日中唐特钢(内蒙古·赤峰)钢厂价格",
+        "title": "12月23日江西九江废不锈钢价格",
         "region_kind": "geo"
       }
     ],
     "top_down": [
+      {
+        "label": "易拉罐(干净无杂无水无铁)",
+        "area": "安徽鹏翔铝业",
+        "category_name": "废铝企业报价",
+        "category_id": 922,
+        "postdate": "2026-12-23",
+        "qushi_type": "down",
+        "qushi_lv": "-2.82%",
+        "qushi_lv_value": -2.82,
+        "title": "12月23日安徽鹏翔铝业废铝企业价格",
+        "region_kind": "brand"
+      },
+      {
+        "label": "6082白料",
+        "area": "江西保太",
+        "category_name": "废铝企业报价",
+        "category_id": 922,
+        "postdate": "2026-12-23",
+        "qushi_type": "down",
+        "qushi_lv": "-2.42%",
+        "qushi_lv_value": -2.42,
+        "title": "12月23日江西保太废铝企业价格",
+        "region_kind": "geo"
+      },
       {
         "label": "破碎熟铝",
         "area": "重庆",
@@ -2646,18 +2692,6 @@
         "qushi_lv": "-1.96%",
         "qushi_lv_value": -1.96,
         "title": "12月23日重庆废铝价格",
-        "region_kind": "geo"
-      },
-      {
-        "label": "6082白料",
-        "area": "江西保太",
-        "category_name": "废铝企业报价",
-        "category_id": 922,
-        "postdate": "2026-12-23",
-        "qushi_type": "down",
-        "qushi_lv": "-1.82%",
-        "qushi_lv_value": -1.82,
-        "title": "12月23日江西保太废铝企业价格",
         "region_kind": "geo"
       },
       {
@@ -2685,26 +2719,14 @@
         "region_kind": "geo"
       },
       {
-        "label": "易拉罐(干净无杂无水无铁)",
-        "area": "安徽鹏翔铝业",
-        "category_name": "废铝企业报价",
-        "category_id": 922,
-        "postdate": "2026-12-23",
-        "qushi_type": "down",
-        "qushi_lv": "-1.41%",
-        "qushi_lv_value": -1.41,
-        "title": "12月23日安徽鹏翔铝业废铝企业价格",
-        "region_kind": "brand"
-      },
-      {
         "label": "新生铝/压铸件/压铸料头",
         "area": "安徽拓新铝业",
         "category_name": "废铝企业报价",
         "category_id": 922,
         "postdate": "2026-12-23",
         "qushi_type": "down",
-        "qushi_lv": "-1.27%",
-        "qushi_lv_value": -1.27,
+        "qushi_lv": "-1.28%",
+        "qushi_lv_value": -1.28,
         "title": "12月23日废铝价格(安徽拓新铝业)",
         "region_kind": "brand"
       },
@@ -2771,14 +2793,8 @@
         "down": 1
       },
       {
-        "area": "天津",
-        "count": 2,
-        "up": 2,
-        "down": 0
-      },
-      {
         "area": "江苏",
-        "count": 4,
+        "count": 5,
         "up": 1,
         "down": 0
       },
@@ -2807,19 +2823,19 @@
         "down": 0
       },
       {
-        "area": "清远",
+        "area": "江西",
+        "count": 2,
+        "up": 1,
+        "down": 0
+      },
+      {
+        "area": "湖南",
         "count": 2,
         "up": 1,
         "down": 0
       },
       {
         "area": "佛山",
-        "count": 2,
-        "up": 1,
-        "down": 0
-      },
-      {
-        "area": "陕西",
         "count": 2,
         "up": 1,
         "down": 0
@@ -2835,6 +2851,12 @@
         "count": 1,
         "up": 0,
         "down": 1
+      },
+      {
+        "area": "汨罗",
+        "count": 1,
+        "up": 1,
+        "down": 0
       },
       {
         "area": "江阴",
@@ -2855,7 +2877,7 @@
         "down": 0
       },
       {
-        "area": "临沂",
+        "area": "陕西",
         "count": 1,
         "up": 1,
         "down": 0
@@ -2867,13 +2889,13 @@
         "down": 0
       },
       {
-        "area": "浙江杭州",
-        "count": 2,
-        "up": 0,
+        "area": "天津",
+        "count": 1,
+        "up": 1,
         "down": 0
       },
       {
-        "area": "安徽",
+        "area": "浙江杭州",
         "count": 2,
         "up": 0,
         "down": 0
@@ -2905,6 +2927,12 @@
         "down": 0
       },
       {
+        "category_name": "废铝",
+        "count": 5,
+        "up": 1,
+        "down": 3
+      },
+      {
         "category_name": "废铜",
         "count": 4,
         "up": 4,
@@ -2913,12 +2941,6 @@
       {
         "category_name": "废旧金属",
         "count": 20,
-        "up": 0,
-        "down": 3
-      },
-      {
-        "category_name": "废铝",
-        "count": 5,
         "up": 0,
         "down": 3
       },
@@ -2935,6 +2957,12 @@
         "down": 0
       },
       {
+        "category_name": "钢厂废钢报价",
+        "count": 2,
+        "up": 1,
+        "down": 0
+      },
+      {
         "category_name": "废镍",
         "count": 1,
         "up": 0,
@@ -2945,12 +2973,6 @@
         "count": 1,
         "up": 0,
         "down": 1
-      },
-      {
-        "category_name": "钢厂废钢报价",
-        "count": 1,
-        "up": 1,
-        "down": 0
       },
       {
         "category_name": "废电瓶企业报价",
@@ -3006,7 +3028,7 @@
     {
       "website_name": "ZZ91再生网-报价行情动态",
       "status": "success",
-      "events": 113,
+      "events": 114,
       "error_msg": ""
     }
   ]
