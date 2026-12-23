@@ -17,6 +17,10 @@ jobs:
     steps:
       - name: 检出代码
         uses: actions/checkout@v7
+        with:
+          # 完整历史：同步到 Gitee 时 git 需要确认远端 master 是本地祖先；
+          # 默认浅克隆（depth=1）会因缺少旧提交对象而报 "fetch first / non-fast-forward"。
+          fetch-depth: 0
 
       - name: 设置 Python
         uses: actions/setup-python@v7
