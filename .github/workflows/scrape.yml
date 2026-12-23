@@ -63,6 +63,16 @@ jobs:
 
       - name: 同步到 Gitee
         if: steps.check_output.outputs.categories != '0'
+        env:
+          GITEE_USER: ${{ secrets.GITEE_USER }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GITEE_REPO: ${{ secrets.GITEE_REPO }}
         run: |
-          git remote add gitee https://hou-wanqiang:${{ secrets.GITEE_TOKEN }}@gitee.com/hou-wanqiang/feipin-price.git
+          # 凭据全部走 secrets；未配置时跳过，避免让整个任务变红
+          if [ -z "$GITEE_USER" ] || [ -z "$GITEE_TOKEN" ]; then
+            echo "::warning::未配置 GITEE_USER / GITEE_TOKEN，跳过 Gitee 同步"
+            exit 0
+          fi
+          REPO="${GITEE_REPO:-feipin-price}"
+          git remote add gitee "https://${GITEE_USER}:${GITEE_TOKEN}@gitee.com/${GITEE_USER}/${REPO}.git"
           git push gitee main:master -f
