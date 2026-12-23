@@ -1,8 +1,8 @@
 {
   "version": "3.0.0",
-  "scraped_at": "2026-12-23T05:41:31.561235+00:00",
+  "scraped_at": "2026-12-23T06:22:21.010502+00:00",
   "total_categories": 30,
-  "total_raw": 1365,
+  "total_raw": 1366,
   "success_sites": 2,
   "total_sites": 8,
   "data_source": "真实7+推导0+模拟23",
@@ -26,7 +26,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-23T05:41:31.560199+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009611+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -46,7 +46,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-23T05:41:31.560244+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009650+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -66,7 +66,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-23T05:41:31.560345+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009741+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -86,7 +86,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-23T05:41:31.560356+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009750+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -106,7 +106,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-23T05:41:31.560373+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009765+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -126,7 +126,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-23T05:41:31.560363+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009756+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -146,7 +146,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-23T05:41:31.560162+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009580+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -165,7 +165,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560588+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009938+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -185,7 +185,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560565+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009934+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -205,7 +205,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560594+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009943+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -225,7 +225,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560591+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009940+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -245,7 +245,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560584+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009936+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -265,7 +265,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560562+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009931+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -285,7 +285,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560559+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009929+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -305,7 +305,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560506+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009866+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -325,7 +325,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560494+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009858+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -345,7 +345,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560484+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009851+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -365,7 +365,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560509+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009868+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -385,7 +385,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560490+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009855+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -405,7 +405,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560501+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009863+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -425,7 +425,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560498+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009861+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -445,7 +445,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560530+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009887+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -465,7 +465,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560533+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009909+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -485,7 +485,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560521+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009878+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -505,7 +505,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560517+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009875+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -525,7 +525,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560524+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009881+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -545,7 +545,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560536+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009912+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -565,7 +565,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560527+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009884+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -585,7 +585,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560600+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009947+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -605,7 +605,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-23T05:41:31.560597+00:00",
+      "scraped_at": "2026-12-23T06:22:21.009945+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -1917,7 +1917,7 @@
     {
       "website_name": "ZZ91再生网-报价行情动态",
       "status": "success",
-      "items_scraped": 106,
+      "items_scraped": 107,
       "error_msg": ""
     },
     {
