@@ -68,15 +68,28 @@ jobs:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           GITEE_REPO: ${{ secrets.GITEE_REPO }}
         run: |
-          # 凭据全部走 secrets；未配置时跳过，避免让整个任务变红
+          # 清理 secret 里误粘贴的空白/换行（复制时容易带上回车）
+          GITEE_USER="$(printf '%s' "$GITEE_USER" | tr -d '[:space:]')"
+          GITEE_TOKEN="$(printf '%s' "$GITEE_TOKEN" | tr -d '[:space:]')"
+          GITEE_REPO="$(printf '%s' "$GITEE_REPO" | tr -d '[:space:]')"
+          # 清理后的值重新注册为掩码，避免报错日志泄露
+          [ -n "$GITEE_USER" ] && echo "::add-mask::${GITEE_USER}"
+          [ -n "$GITEE_TOKEN" ] && echo "::add-mask::${GITEE_TOKEN}"
+
           if [ -z "$GITEE_USER" ] || [ -z "$GITEE_TOKEN" ]; then
             echo "::warning::未配置 GITEE_USER / GITEE_TOKEN，跳过 Gitee 同步"
             exit 0
           fi
+          # 用户名只允许字母数字与 . _ -，避免把仓库名/斜杠/空格填进来
+          if ! printf '%s' "$GITEE_USER" | grep -Eq '^[A-Za-z0-9_.-]+$'; then
+            echo "::error::GITEE_USER 格式不正确：只填 Gitee 用户名（如 hou-wanqiang），不能包含空格、换行、斜杠或仓库名"
+            exit 1
+          fi
+
           REPO="${GITEE_REPO:-feipin-price}"
           git remote add gitee "https://${GITEE_USER}:${GITEE_TOKEN}@gitee.com/${GITEE_USER}/${REPO}.git"
-          # 不使用强制推送：Gitee 若与 GitHub 分叉，宁可告警也不覆盖对方提交
+          # 不使用强制推送：Gitee 若与 GitHub 分叉，宁可失败也不覆盖对方提交
           if ! git push gitee main:master; then
-            echo "::warning::Gitee 同步被拒绝（远端可能已分叉），请到 Gitee 检查后手动同步"
-            exit 0
+            echo "::error::Gitee 同步失败：请检查 GITEE_TOKEN 是否有效、Gitee 仓库是否存在，或远端是否已分叉"
+            exit 1
           fi
