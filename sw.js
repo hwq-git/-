@@ -2,7 +2,7 @@
  * Service Worker - 离线缓存
  * 缓存所有静态资源，断网时仍可使用
  */
-const CACHE_NAME = 'feipin-v1.0.5';
+const CACHE_NAME = 'feipin-v1.0.6';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -12,12 +12,16 @@ const ASSETS_TO_CACHE = [
   './js/crawler.js?v=1.0.4',
   './js/charts.js?v=1.0.4',
   './js/export.js?v=1.0.4',
-  './js/app.js?v=1.0.5',
+  './js/app.js?v=1.0.6',
+  './js/ocr.js?v=1.0.6',
   './manifest.json',
   './data/crawler-rules.json',
   './data/market-events.json',
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js',
 ];
+
+// M2: OCR 引擎与 PP-OCRv4 模型（约 15MB）不进预缓存，
+// 首次使用拍照录入时才按需下载，并由下方"缓存优先"逻辑运行时缓存，之后可离线识别。
 
 // 安装：预缓存核心资源
 self.addEventListener('install', (event) => {

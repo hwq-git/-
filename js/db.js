@@ -4,7 +4,7 @@
  */
 const DB = (() => {
   const DB_NAME = 'feipin_db';
-  const DB_VERSION = 1;
+  const DB_VERSION = 2;
   let dbInstance = null;
 
   const STORES = {
@@ -17,6 +17,9 @@ const DB = (() => {
     regions: { keyPath: 'id', indexes: ['parent_id', 'level'] },
     favorites: { keyPath: 'id' },
     settings: { keyPath: 'key' },
+    // M2: OCR 草稿与原图（原图只在人工确认后用于溯源，不上传任何服务器）
+    ocr_drafts: { keyPath: 'id', indexes: ['created_at'] },
+    ocr_images: { keyPath: 'id' },
   };
 
   function init() {
@@ -143,19 +146,24 @@ const DB = (() => {
     });
   }
 
-  // 获取某品类最新价格
-  async function getLatestPrice(categoryId, regionCode = 'default') {
+  // M2: 行情基准默认排除众包/手动成交价，避免"我的实际成交价"被当成行情价展示
+  function isBenchmark(p, includeCrowd) {
+    return includeCrowd || p.source_type !== 'crowd';
+  }
+
+  // 获取某品类最新价格（opts.includeCrowd 可显式包含众包价）
+  async function getLatestPrice(categoryId, regionCode = 'default', opts = {}) {
     const all = await getByIndex('prices', 'category_id', categoryId);
-    const filtered = all.filter(p => p.region_code === regionCode);
+    const filtered = all.filter(p => p.region_code === regionCode && isBenchmark(p, opts.includeCrowd === true));
     if (filtered.length === 0) return null;
     filtered.sort((a, b) => new Date(b.recorded_at) - new Date(a.recorded_at));
     return filtered[0];
   }
 
   // 获取某品类历史价格
-  async function getPriceHistory(categoryId, days = 30, regionCode = 'default') {
+  async function getPriceHistory(categoryId, days = 30, regionCode = 'default', opts = {}) {
     const all = await getByIndex('prices', 'category_id', categoryId);
-    const filtered = all.filter(p => p.region_code === regionCode);
+    const filtered = all.filter(p => p.region_code === regionCode && isBenchmark(p, opts.includeCrowd === true));
     const cutoff = new Date();
     cutoff.setDate(cutoff.getDate() - days);
     return filtered

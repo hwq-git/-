@@ -757,6 +757,230 @@ const App = (() => {
     await renderUserPrices();
   }
 
+  // ===== M2: C+D 拍照录入报价（OCR 草稿 → 逐格校对 → 确认入库） =====
+  let ocrDrafts = [];
+  let ocrImageId = null;
+  let ocrFileDataUrl = null;
+
+  function escapeHtml(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g,
+      c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function ocrProgress(msg) {
+    const el = document.getElementById('ocr-progress');
+    if (el) el.textContent = msg || '';
+  }
+  function fileToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(file);
+    });
+  }
+  function ocrCategories() {
+    return (typeof CATEGORIES !== 'undefined') ? CATEGORIES : DB.getAll('categories');
+  }
+
+  async function showOcrModal() {
+    ocrDrafts = [];
+    ocrImageId = null;
+    ocrFileDataUrl = null;
+    const modal = document.getElementById('modal-ocr');
+    if (!modal) return;
+    const fileEl = document.getElementById('ocr-file');
+    if (fileEl) fileEl.value = '';
+    const preview = document.getElementById('ocr-preview');
+    if (preview) preview.style.display = 'none';
+    const wrap = document.getElementById('ocr-drafts-wrap');
+    if (wrap) wrap.style.display = 'none';
+    const draftsEl = document.getElementById('ocr-drafts');
+    if (draftsEl) draftsEl.innerHTML = '';
+    ocrProgress('');
+
+    const st = OCR.status();
+    const statusEl = document.getElementById('ocr-engine-status');
+    if (statusEl) {
+      statusEl.innerHTML = st.loaded
+        ? `✅ OCR 引擎就绪（${escapeHtml(st.engine)}）。识别结果先生成草稿，人工确认后才入库。`
+        : `ℹ️ OCR 引擎未加载（${escapeHtml(st.modelSizeHint)}）。选图后自动加载；若不可用会切换为手动填写草稿。`;
+    }
+    try {
+      const cfg = await DB.getSetting('ocr_vlm_config', null);
+      if (cfg) {
+        const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+        set('ocr-vlm-endpoint', cfg.endpoint);
+        set('ocr-vlm-key', cfg.apiKey);
+        set('ocr-vlm-model', cfg.model);
+      }
+    } catch (e) { console.warn('[OCR] 读取视觉模型配置失败', e); }
+    modal.classList.remove('hidden');
+  }
+
+  async function onOcrFile(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { showToast('请选择图片'); return; }
+
+    try {
+      ocrFileDataUrl = await fileToDataUrl(file);
+      const preview = document.getElementById('ocr-preview');
+      if (preview) { preview.src = ocrFileDataUrl; preview.style.display = 'block'; }
+
+      // 原图只存本机，供 raw_ref 溯源
+      ocrImageId = `ocrimg_${Date.now()}`;
+      try {
+        await DB.put('ocr_images', { id: ocrImageId, blob: file, created_at: new Date().toISOString() });
+      } catch (e) { console.warn('[OCR] 原图保存失败:', e); ocrImageId = null; }
+
+      await DB.clear('ocr_drafts');
+      const today = new Date().toISOString().slice(0, 10);
+      ocrProgress('准备识别...');
+      try {
+        const res = await OCR.recognize(file, ocrProgress);
+        ocrProgress(`识别到 ${res.texts.length} 段文字，正在还原表格...`);
+        ocrDrafts = OCR.parseQuoteTable(res.texts, {
+          categories: await ocrCategories(), defaultDate: today,
+        });
+        if (!ocrDrafts.length) {
+          ocrDrafts = OCR.blankDrafts(3, today);
+          ocrProgress('未能自动还原表格，已生成空白行，请手动填写。');
+        } else {
+          const pending = ocrDrafts.filter(d => d.needs_review).length;
+          ocrProgress(`生成 ${ocrDrafts.length} 行草稿，其中 ${pending} 行待确认。`);
+        }
+      } catch (e) {
+        console.warn('[OCR] 引擎不可用:', e);
+        ocrDrafts = OCR.blankDrafts(3, today);
+        ocrProgress('OCR 引擎未就绪，已切换为手动填写草稿（不影响入库）。');
+      }
+      await DB.bulkPut('ocr_drafts', ocrDrafts.map(d => ({ ...d, created_at: new Date().toISOString() })));
+      await renderOcrDrafts();
+    } catch (e) {
+      console.error('[OCR] 处理图片失败:', e);
+      ocrProgress('处理图片失败：' + e.message);
+    }
+  }
+
+  async function renderOcrDrafts() {
+    const wrap = document.getElementById('ocr-drafts-wrap');
+    const el = document.getElementById('ocr-drafts');
+    if (!wrap || !el) return;
+    if (!ocrDrafts.length) { wrap.style.display = 'none'; return; }
+    wrap.style.display = 'block';
+
+    const cats = await ocrCategories();
+    const catOptions = (selected) => cats.map(c =>
+      `<option value="${escapeHtml(c.id)}"${c.id === selected ? ' selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
+    const inputStyle = 'width:100%;padding:6px;border:1px solid #ddd;border-radius:6px;font-size:12px;box-sizing:border-box;';
+
+    el.innerHTML = ocrDrafts.map((d, i) => {
+      const warn = !!d.needs_review;
+      const conf = Number(d.confidence || 0);
+      const bg = warn ? '#fff8e1' : '#f8f9fa';
+      const border = warn ? '#f9ab00' : '#e8eaed';
+      const id = escapeHtml(d.id);
+      const sel = `<select onchange="App.updateOcrDraft('${id}','category_id',this.value)" style="${inputStyle}"><option value="">未匹配</option>${catOptions(d.category_id)}</select>`;
+      const cell = (label, control) =>
+        `<label style="font-size:11px;color:#666;display:block;">${label}${control}</label>`;
+      return `<div style="background:${bg};border:1px solid ${border};border-radius:8px;padding:8px;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;">
+          <span style="font-size:12px;font-weight:600;">第 ${i + 1} 行 ${warn ? '⚠️ 待确认' : '✅ 可入库'}</span>
+          <span style="font-size:11px;color:#888;flex:1;">置信度 ${(conf * 100).toFixed(0)}%</span>
+          <button onclick="App.removeOcrDraft('${id}')" style="border:none;background:none;color:#d93025;font-size:16px;cursor:pointer;">×</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          ${cell('品名', `<input value="${escapeHtml(d.name)}" oninput="App.updateOcrDraft('${id}','name',this.value)" style="${inputStyle}">`)}
+          ${cell('品类', sel)}
+          ${cell('收购价', `<input type="number" step="any" value="${escapeHtml(d.buy_price)}" oninput="App.updateOcrDraft('${id}','buy_price',this.value)" style="${inputStyle}">`)}
+          ${cell('卖出价', `<input type="number" step="any" value="${escapeHtml(d.sell_price)}" oninput="App.updateOcrDraft('${id}','sell_price',this.value)" style="${inputStyle}">`)}
+          ${cell('地区', `<input value="${escapeHtml(d.region)}" oninput="App.updateOcrDraft('${id}','region',this.value)" style="${inputStyle}">`)}
+          ${cell('日期', `<input type="date" value="${escapeHtml(d.date)}" oninput="App.updateOcrDraft('${id}','date',this.value)" style="${inputStyle}">`)}
+        </div>
+        ${d.raw_text ? `<div style="font-size:10px;color:#aaa;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">原文：${escapeHtml(d.raw_text)}</div>` : ''}
+      </div>`;
+    }).join('');
+  }
+
+  async function updateOcrDraft(id, field, value) {
+    const d = ocrDrafts.find(x => x.id === id);
+    if (!d) return;
+    d[field] = value;
+    // 用户手动校对后，若品类与价格齐备则不再阻塞（置信度仍保留原值供溯源）
+    if (d.category_id && (Number(d.buy_price) > 0 || Number(d.sell_price) > 0)) d.needs_review = false;
+    try { await DB.put('ocr_drafts', d); } catch (e) { console.warn('[OCR] 草稿保存失败', e); }
+  }
+
+  async function removeOcrDraft(id) {
+    ocrDrafts = ocrDrafts.filter(d => d.id !== id);
+    try { await DB.deleteItem('ocr_drafts', id); } catch (e) { console.warn('[OCR] 草稿删除失败', e); }
+    await renderOcrDrafts();
+  }
+
+  async function addOcrDraft() {
+    const today = new Date().toISOString().slice(0, 10);
+    const d = OCR.blankDrafts(1, today)[0];
+    ocrDrafts.push(d);
+    try { await DB.put('ocr_drafts', { ...d, created_at: new Date().toISOString() }); } catch (e) { /* 忽略 */ }
+    await renderOcrDrafts();
+  }
+
+  async function confirmOcrDrafts() {
+    if (!ocrDrafts.length) { showToast('请先选择图片'); return; }
+    const regionCode = await DB.getSetting('current_region', 'default');
+    const now = new Date().toISOString();
+    const valid = ocrDrafts.filter(d => d.category_id && (Number(d.buy_price) > 0 || Number(d.sell_price) > 0));
+    if (!valid.length) { showToast('请至少填写一行的品类与价格'); return; }
+
+    const records = valid.map((d, i) => ({
+      id: `crowd_${Date.now()}_${i}`,
+      category_id: d.category_id,
+      buy_price: Number(d.buy_price) || 0,
+      sell_price: Number(d.sell_price) || 0,
+      region_code: regionCode,
+      source: 'user',
+      source_type: 'crowd',
+      source_detail: `拍照录入 · ${d.date || now.slice(0, 10)}${Number(d.confidence) < OCR.LOW_CONFIDENCE ? ' · 待复核' : ''}`,
+      confidence: Number(d.confidence) || 0.5,
+      raw_ref: ocrImageId ? `ocr_image:${ocrImageId}` : null,
+      needs_review: false,
+      region_kind: 'geo',
+      recorded_at: d.date ? `${d.date}T12:00:00.000Z` : now,
+      created_at: now,
+    }));
+
+    await DB.bulkPut('prices', records);
+    await DB.clear('ocr_drafts');
+    ocrDrafts = [];
+    closeModal('modal-ocr');
+    showToast(`✅ 已录入 ${records.length} 条本地成交价`);
+    await renderMarket();
+    await renderUserPrices();
+  }
+
+  async function ocrViaVLM() {
+    if (!ocrFileDataUrl) { showToast('请先选择图片'); return; }
+    const get = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    const cfg = {
+      endpoint: get('ocr-vlm-endpoint'),
+      apiKey: get('ocr-vlm-key'),
+      model: get('ocr-vlm-model') || 'gpt-4o-mini',
+      categories: await ocrCategories(),
+    };
+    if (!cfg.endpoint || !cfg.apiKey) { showToast('请填写接口地址与密钥'); return; }
+    try {
+      await DB.setSetting('ocr_vlm_config', { endpoint: cfg.endpoint, apiKey: cfg.apiKey, model: cfg.model });
+      ocrDrafts = await OCR.recognizeWithVLM(ocrFileDataUrl, cfg, ocrProgress);
+      await DB.clear('ocr_drafts');
+      await DB.bulkPut('ocr_drafts', ocrDrafts.map(d => ({ ...d, created_at: new Date().toISOString() })));
+      ocrProgress(`视觉模型返回 ${ocrDrafts.length} 行，请逐格校对后入库。`);
+      await renderOcrDrafts();
+    } catch (e) {
+      ocrProgress('视觉模型识别失败：' + e.message);
+      showToast('识别失败：' + e.message);
+    }
+  }
+
   // ===== 弹窗：记账 =====
   function showLedgerModal() {
     editingLedgerId = null;
@@ -1083,6 +1307,8 @@ const App = (() => {
     showPriceKgHint,
     editLedger, deleteLedger, editUserPrice, deleteUserPrice,
     showLedgerJinHint,
+    showOcrModal, onOcrFile, renderOcrDrafts, updateOcrDraft,
+    removeOcrDraft, addOcrDraft, confirmOcrDrafts, ocrViaVLM,
   };
 })();
 

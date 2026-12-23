@@ -35,6 +35,7 @@
     <div class="search-bar">
       <input type="text" id="search-input" placeholder="搜索废品品类..." oninput="App.filterCategories(this.value)">
     </div>
+    <button class="action-btn" style="width:calc(100% - 24px);margin:0 12px 10px;" onclick="App.showOcrModal()">📷 拍照录入报价单</button>
     <div class="filter-chips" id="filter-chips">
       <button class="chip active" data-parent="" onclick="App.setFilter('')">全部</button>
       <button class="chip" data-parent="cat_paper" onclick="App.setFilter('cat_paper')">📄 废纸</button>
@@ -149,6 +150,7 @@
         <!-- 由 JS 生成 -->
       </div>
       <button class="action-btn" onclick="App.showPriceModal()">＋ 录入新价格</button>
+      <button class="action-btn" onclick="App.showOcrModal()">📷 拍照录入报价单</button>
     </div>
 
     <!-- 数据管理 -->
@@ -226,6 +228,47 @@
       <div class="modal-footer">
         <button class="cancel-btn" onclick="App.closeModal('modal-price')">取消</button>
         <button class="confirm-btn" onclick="App.savePrice()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 弹窗：拍照录入报价（M2: C+D） ===== -->
+  <div id="modal-ocr" class="modal-overlay hidden">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-header">
+        <h3>📷 拍照录入报价</h3>
+        <button class="close-btn" onclick="App.closeModal('modal-ocr')">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="ocr-engine-status" style="font-size:12px;color:#5f6368;background:#f8f9fa;border-radius:8px;padding:8px 10px;line-height:1.6;"></div>
+
+        <div style="margin:12px 0 6px;font-size:13px;font-weight:600;">1. 选择或拍摄报价单</div>
+        <input type="file" id="ocr-file" accept="image/*" capture="environment" onchange="App.onOcrFile(event)" style="width:100%;font-size:13px;">
+        <div style="font-size:11px;color:#999;margin-top:4px;line-height:1.5;">
+          图片只在本机识别，不上传服务器；首次需联网下载约 15MB 中文模型，之后可离线使用。
+        </div>
+        <img id="ocr-preview" style="display:none;width:100%;max-height:180px;object-fit:contain;margin-top:8px;border:1px solid #eee;border-radius:8px;" alt="报价单预览">
+        <div id="ocr-progress" style="font-size:13px;color:#1a73e8;min-height:18px;margin-top:6px;"></div>
+
+        <div id="ocr-drafts-wrap" style="display:none;margin-top:8px;">
+          <div style="font-size:13px;font-weight:600;margin-bottom:6px;">2. 逐格校对（黄色为待确认，确认后才入库）</div>
+          <div id="ocr-drafts" style="max-height:320px;overflow-y:auto;"></div>
+          <button class="action-btn" style="height:36px;font-size:13px;" onclick="App.addOcrDraft()">＋ 增加一行</button>
+        </div>
+
+        <details style="margin-top:10px;font-size:12px;color:#666;">
+          <summary>高级：视觉模型兜底（可选，密钥只存本机）</summary>
+          <div style="padding:8px 0;">
+            <input id="ocr-vlm-endpoint" placeholder="接口地址，如 https://api.openai.com" style="width:100%;padding:7px;margin-bottom:6px;border:1px solid #ddd;border-radius:6px;font-size:12px;">
+            <input id="ocr-vlm-key" type="password" placeholder="API Key" style="width:100%;padding:7px;margin-bottom:6px;border:1px solid #ddd;border-radius:6px;font-size:12px;">
+            <input id="ocr-vlm-model" placeholder="模型名，如 gpt-4o-mini" style="width:100%;padding:7px;margin-bottom:6px;border:1px solid #ddd;border-radius:6px;font-size:12px;">
+            <button class="action-btn" style="height:36px;font-size:13px;margin-top:0;" onclick="App.ocrViaVLM()">用视觉模型识别</button>
+          </div>
+        </details>
+      </div>
+      <div class="modal-footer">
+        <button class="cancel-btn" onclick="App.closeModal('modal-ocr')">取消</button>
+        <button class="confirm-btn" onclick="App.confirmOcrDrafts()">✅ 确认入库</button>
       </div>
     </div>
   </div>
@@ -341,6 +384,7 @@
   <script src="js/charts.js?v=1.0.4"></script>
   <script src="js/export.js?v=1.0.4"></script>
   <script src="js/share.js?v=1.0.5"></script>
-  <script src="js/app.js?v=1.0.5"></script>
+  <script src="js/ocr.js?v=1.0.6"></script>
+  <script src="js/app.js?v=1.0.6"></script>
 </body>
 </html>
