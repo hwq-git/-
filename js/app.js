@@ -561,7 +561,7 @@ const App = (() => {
           <div style="display:flex;flex-wrap:wrap;gap:4px;">
             ${remoteSources.map(s => {
               let cls = 'simulated';
-              if (s.includes('曲合网') || s.includes('金投网') || s.includes('生意社') || s.includes('ZZ91')) cls = 'crawler';
+              if (s.includes('曲合网') || s.includes('生意社') || s.includes('ZZ91')) cls = 'crawler';
               else if (s.includes('估算') || s.includes('修正') || s.includes('推导') || s.includes('参考')) cls = '';
               return `<span class="source-tag ${cls}" style="font-size:12px;">${s}</span>`;
             }).join('')}
