@@ -452,12 +452,13 @@ const App = (() => {
     if (!el) return;
 
     const allPrices = await DB.getAll('prices');
+    // M3: 手动录入、拍照确认、同行报价卡导入的本地成交价统一展示（众包价不进行情基准）
     const userPrices = allPrices
-      .filter(p => p.source === 'user')
+      .filter(p => p.source === 'user' || p.source === 'share' || p.source_type === 'crowd')
       .sort((a, b) => new Date(b.recorded_at) - new Date(a.recorded_at));
 
     if (userPrices.length === 0) {
-      el.innerHTML = '<div style="text-align:center;color:#888;padding:16px;font-size:14px;">暂无手动录入的价格记录</div>';
+      el.innerHTML = '<div style="text-align:center;color:#888;padding:16px;font-size:14px;line-height:1.6;">暂无本地成交价<br><small>可用「录入新价格」「拍照录入」或扫码导入同行报价卡</small></div>';
       return;
     }
 
@@ -476,7 +477,7 @@ const App = (() => {
               ${p.buy_price && p.sell_price ? '<span class="sep">|</span>' : ''}
               ${p.sell_price ? `<span>卖: ¥${p.sell_price.toLocaleString()}</span>` : ''}
             </div>
-            <div class="user-price-time">${p.source_detail || ''} · ${time}</div>
+            <div class="user-price-time">${p.source_detail || ''}${p.region_code && p.region_code !== 'default' ? ' · ' + p.region_code : ''} · ${time}</div>
           </div>
           <div class="item-actions">
             <button class="icon-btn-sm edit-btn" onclick="App.editUserPrice('${p.id}')" title="编辑">✏️</button>
@@ -1302,7 +1303,7 @@ const App = (() => {
     showLedgerModal, setLedgerType, saveLedger,
     closeModal, showToast, refreshData,
     renderMarket, renderMarketEvents, renderLedger, renderTrendChart, setTrendPeriod,
-    renderSettings, renderCrawlerStatus, updateSetting,
+    renderSettings, renderCrawlerStatus, renderUserPrices, updateSetting,
     showAuthModal, saveAuth, testAuth,
     showPriceKgHint,
     editLedger, deleteLedger, editUserPrice, deleteUserPrice,

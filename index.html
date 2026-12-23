@@ -145,7 +145,7 @@
 
     <!-- 手动记录管理 -->
     <div class="settings-section">
-      <h3>📝 手动记录管理</h3>
+      <h3>📝 本地成交价</h3>
       <div id="user-prices-list">
         <!-- 由 JS 生成 -->
       </div>
@@ -345,6 +345,12 @@
         <button class="close-btn" onclick="document.getElementById('modal-share-qr').classList.add('hidden')">×</button>
       </div>
       <div class="modal-body" style="text-align:center;">
+        <div id="qr-card-info" style="font-size:13px;color:#333;margin-bottom:6px;"></div>
+        <div style="font-size:12px;color:#666;margin-bottom:8px;">
+          报价地区
+          <select id="qr-region-select" onchange="Share.setShareRegion(this.value)"
+                  style="padding:4px 8px;border:1px solid #ddd;border-radius:6px;font-size:12px;max-width:180px;"></select>
+        </div>
         <div id="qr-data-size" style="font-size:13px;color:#666;margin-bottom:8px;"></div>
         <div id="qr-code-display" style="display:inline-block;"></div>
         <div style="margin:10px 0;display:flex;align-items:center;justify-content:center;gap:16px;">
@@ -352,7 +358,10 @@
           <span id="qr-page-info" style="font-weight:bold;font-size:14px;"></span>
           <button id="qr-next" onclick="Share.nextPage()" style="display:none;padding:8px 16px;border:1px solid #1a73e8;border-radius:8px;color:#1a73e8;background:#fff;font-size:15px;">下一页 ▶</button>
         </div>
-        <div id="qr-summary" style="margin-top:8px;font-size:12px;color:#999;">好友用「扫码导入」依次扫描即可</div>
+        <div id="qr-summary" style="margin-top:8px;font-size:12px;color:#999;line-height:1.6;">
+          仅分享本地真实成交价（手动录入 / 拍照确认 / 同行报价卡），不含爬虫基准价与模拟价。<br>
+          好友用「扫码导入」扫描，支持乱序翻页、重复页自动跳过。
+        </div>
       </div>
     </div>
   </div>
@@ -367,7 +376,8 @@
       <div class="modal-body" style="text-align:center;">
         <div id="qr-reader" style="min-height:220px;"></div>
         <div id="scan-status" style="margin-top:10px;font-size:14px;color:#1a73e8;font-weight:bold;">请对准二维码</div>
-        <div style="font-size:12px;color:#999;margin-top:4px;">多页请依次扫描，数据自动合并</div>
+        <div style="font-size:12px;color:#999;margin-top:4px;line-height:1.6;">多页可乱序扫描，收齐后自动导入；地区、日期、来源一并保留<br>导入价在「设置 → 本地成交价」查看，不混入行情基准价</div>
+        <button onclick="Share.resetScan()" style="margin-top:10px;padding:6px 14px;border:1px solid #ddd;border-radius:8px;background:#fff;color:#666;font-size:12px;">重置扫描</button>
       </div>
     </div>
   </div>
@@ -383,8 +393,8 @@
   <script src="js/crawler.js?v=1.0.4"></script>
   <script src="js/charts.js?v=1.0.4"></script>
   <script src="js/export.js?v=1.0.4"></script>
-  <script src="js/share.js?v=1.0.5"></script>
+  <script src="js/share.js?v=1.0.7"></script>
   <script src="js/ocr.js?v=1.0.6"></script>
-  <script src="js/app.js?v=1.0.6"></script>
+  <script src="js/app.js?v=1.0.7"></script>
 </body>
 </html>
