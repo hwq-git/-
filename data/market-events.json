@@ -1,6 +1,6 @@
 {
   "version": "3.0.0",
-  "generated_at": "2026-12-26T05:30:14.403862+00:00",
+  "generated_at": "2026-12-26T14:50:00.905253+00:00",
   "source": {
     "name": "ZZ91再生网 报价列表（公开元数据）",
     "url": "https://jiage.zz91.com/pc/api_pricelist.html",
@@ -14,12 +14,12 @@
     "stale_dropped": 1,
     "vip_locked": 0,
     "max_age_days": 3,
-    "events": 115,
+    "events": 120,
     "up": 29,
     "down": 17,
-    "same": 69,
+    "same": 74,
     "geo_regions": 49,
-    "brand_or_other_areas": 23,
+    "brand_or_other_areas": 28,
     "latest_postdate": "2026-12-26",
     "price_locked": true,
     "notice": "仅采集 ZZ91 公开报价元数据（品名/地区/日期/涨跌方向），价格对非会员锁闭；本文件不含价格数字，也不参与基准价计算。"
@@ -862,6 +862,28 @@
       "needs_review": false
     },
     {
+      "id": "zz91_2672732",
+      "priceid": 2672732,
+      "category_id": 922,
+      "category_name": "废铝企业报价",
+      "scope": "recycled",
+      "label": "易拉罐(干净无杂无水无铁)",
+      "spec": "干净无杂无水无铁",
+      "area": "安徽鹏翔铝业",
+      "region_kind": "brand",
+      "parent_type_name": "企业报价",
+      "postdate": "2026-12-26",
+      "qushi_type": "same",
+      "qushi": 0.0,
+      "qushi_lv": "0.0%",
+      "qushi_lv_value": 0.0,
+      "unit": "元/吨",
+      "title": "12月26日安徽鹏翔铝业废铝企业价格",
+      "source_type": "api_meta",
+      "confidence": 0.9,
+      "needs_review": false
+    },
+    {
       "id": "zz91_2672735",
       "priceid": 2672735,
       "category_id": 922,
@@ -879,6 +901,72 @@
       "qushi_lv_value": 0.0,
       "unit": "元/吨",
       "title": "12月26日安徽新太合金废铝企业价格",
+      "source_type": "api_meta",
+      "confidence": 0.9,
+      "needs_review": false
+    },
+    {
+      "id": "zz91_2672738",
+      "priceid": 2672738,
+      "category_id": 922,
+      "category_name": "废铝企业报价",
+      "scope": "recycled",
+      "label": "小水箱",
+      "spec": "",
+      "area": "河北保定废铝货场",
+      "region_kind": "brand",
+      "parent_type_name": "企业报价",
+      "postdate": "2026-12-26",
+      "qushi_type": "same",
+      "qushi": 0.0,
+      "qushi_lv": "0.0%",
+      "qushi_lv_value": 0.0,
+      "unit": "元/吨",
+      "title": "12月26日河北保定废铝货场废铝企业价格",
+      "source_type": "api_meta",
+      "confidence": 0.9,
+      "needs_review": false
+    },
+    {
+      "id": "zz91_2672741",
+      "priceid": 2672741,
+      "category_id": 922,
+      "category_name": "废铝企业报价",
+      "scope": "recycled",
+      "label": "小水箱(出水率〉78%,干净无水无油)",
+      "spec": "出水率>78%,干净无水无油",
+      "area": "扶沟国鑫再生金属",
+      "region_kind": "brand",
+      "parent_type_name": "企业报价",
+      "postdate": "2026-12-26",
+      "qushi_type": "same",
+      "qushi": 0.0,
+      "qushi_lv": "0.0%",
+      "qushi_lv_value": 0.0,
+      "unit": "元/吨",
+      "title": "12月26日扶沟国鑫再生金属废铝企业价格",
+      "source_type": "api_meta",
+      "confidence": 0.9,
+      "needs_review": false
+    },
+    {
+      "id": "zz91_2672746",
+      "priceid": 2672746,
+      "category_id": 922,
+      "category_name": "废铝企业报价",
+      "scope": "recycled",
+      "label": "白合金旧料",
+      "spec": "",
+      "area": "湖南同和新材料",
+      "region_kind": "brand",
+      "parent_type_name": "企业报价",
+      "postdate": "2026-12-26",
+      "qushi_type": "same",
+      "qushi": 0.0,
+      "qushi_lv": "0.0%",
+      "qushi_lv_value": 0.0,
+      "unit": "元/吨",
+      "title": "12月26日湖南同和新材料废铝企业价格",
       "source_type": "api_meta",
       "confidence": 0.9,
       "needs_review": false
@@ -945,6 +1033,28 @@
       "qushi_lv_value": 0.0,
       "unit": "元/吨",
       "title": "12月26日废铝价格(安徽新太合金)",
+      "source_type": "api_meta",
+      "confidence": 0.9,
+      "needs_review": false
+    },
+    {
+      "id": "zz91_1553090",
+      "priceid": 1553090,
+      "category_id": 1369,
+      "category_name": "钢厂废钢报价",
+      "scope": "recycled",
+      "label": "边角料一级(≥10≤800×600)",
+      "spec": "≥10≤800×600",
+      "area": "山西·运城",
+      "region_kind": "geo",
+      "parent_type_name": "钢厂废钢报价",
+      "postdate": "2026-12-26",
+      "qushi_type": "same",
+      "qushi": 0.0,
+      "qushi_lv": "0.0%",
+      "qushi_lv_value": 0.0,
+      "unit": "",
+      "title": "12月26日高义(山西·运城)钢厂价格",
       "source_type": "api_meta",
       "confidence": 0.9,
       "needs_review": false
@@ -2997,14 +3107,14 @@
         "down": 1
       },
       {
-        "category_name": "再生PET",
-        "count": 5,
+        "category_name": "废铝企业报价",
+        "count": 8,
         "up": 0,
         "down": 0
       },
       {
-        "category_name": "废铝企业报价",
-        "count": 4,
+        "category_name": "再生PET",
+        "count": 5,
         "up": 0,
         "down": 0
       },
@@ -3021,6 +3131,12 @@
         "down": 0
       },
       {
+        "category_name": "钢厂废钢报价",
+        "count": 2,
+        "up": 0,
+        "down": 0
+      },
+      {
         "category_name": "废锡",
         "count": 2,
         "up": 0,
@@ -3029,12 +3145,6 @@
       {
         "category_name": "r-PE",
         "count": 2,
-        "up": 0,
-        "down": 0
-      },
-      {
-        "category_name": "钢厂废钢报价",
-        "count": 1,
         "up": 0,
         "down": 0
       },
@@ -3050,7 +3160,7 @@
     {
       "website_name": "ZZ91再生网-报价行情动态",
       "status": "success",
-      "events": 115,
+      "events": 120,
       "error_msg": ""
     }
   ]

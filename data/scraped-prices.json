@@ -1,8 +1,8 @@
 {
   "version": "3.0.0",
-  "scraped_at": "2026-12-26T05:30:14.400835+00:00",
+  "scraped_at": "2026-12-26T14:50:00.902441+00:00",
   "total_categories": 30,
-  "total_raw": 1370,
+  "total_raw": 1375,
   "success_sites": 2,
   "total_sites": 8,
   "data_source": "真实7+推导0+模拟23",
@@ -26,7 +26,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-26T05:30:14.399780+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901450+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -46,7 +46,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-26T05:30:14.399831+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901493+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -66,7 +66,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-26T05:30:14.399946+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901589+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -86,7 +86,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-26T05:30:14.399959+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901600+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -106,7 +106,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-26T05:30:14.399977+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901617+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -126,7 +126,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-26T05:30:14.399966+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901607+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -146,7 +146,7 @@
         "四川绵阳地区系数修正（估算）"
       ],
       "source_type": "market",
-      "scraped_at": "2026-12-26T05:30:14.399743+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901415+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -165,7 +165,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400178+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901800+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -185,7 +185,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400171+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901795+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -205,7 +205,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400185+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901805+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -225,7 +225,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400181+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901803+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -245,7 +245,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400174+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901798+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -265,7 +265,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400168+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901792+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -285,7 +285,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400165+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901790+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -305,7 +305,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400104+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901740+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -325,7 +325,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400093+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901730+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -345,7 +345,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400081+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901721+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -365,7 +365,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400108+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901743+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -385,7 +385,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400088+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901726+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -405,7 +405,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400101+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901737+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -425,7 +425,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400097+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901733+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -445,7 +445,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400133+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901764+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -465,7 +465,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400136+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901768+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -485,7 +485,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400122+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901755+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -505,7 +505,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400117+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901750+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -525,7 +525,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400126+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901759+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -545,7 +545,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400140+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901771+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -565,7 +565,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400129+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901762+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -585,7 +585,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400191+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901811+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -605,7 +605,7 @@
         "行情参考价（模拟）",
         "四川绵阳地区系数修正（估算）"
       ],
-      "scraped_at": "2026-12-26T05:30:14.400188+00:00",
+      "scraped_at": "2026-12-26T14:50:00.901808+00:00",
       "region": "四川绵阳",
       "region_kind": "geo",
       "region_estimate": true,
@@ -616,6 +616,96 @@
     }
   ],
   "upstream_reference": [
+    {
+      "name": "ABS(镇江奇美)",
+      "category_id": "plastic_abs",
+      "region": "镇江奇美",
+      "region_kind": "brand",
+      "price": 21000.0,
+      "time_ms": 1798214400000,
+      "source_detail": "上游原料价（参考）"
+    },
+    {
+      "name": "ABS(台湾奇美)",
+      "category_id": "plastic_abs",
+      "region": "台湾奇美",
+      "region_kind": "brand",
+      "price": 14500.0,
+      "time_ms": 1798214400000,
+      "source_detail": "上游原料价（参考）"
+    },
+    {
+      "name": "EVA(美国杜邦)",
+      "category_id": "plastic_pe",
+      "region": "美国杜邦",
+      "region_kind": "brand",
+      "price": 19000.0,
+      "time_ms": 1798214400000,
+      "source_detail": "上游原料价（参考）"
+    },
+    {
+      "name": "LDPE(上海石化)",
+      "category_id": "plastic_pe",
+      "region": "上海石化",
+      "region_kind": "brand",
+      "price": 12500.0,
+      "time_ms": 1798214400000,
+      "source_detail": "上游原料价（参考）"
+    },
+    {
+      "name": "PA6(德国巴斯夫)",
+      "category_id": "plastic_abs",
+      "region": "德国巴斯夫",
+      "region_kind": "brand",
+      "price": 20400.0,
+      "time_ms": 1798214400000,
+      "source_detail": "上游原料价（参考）"
+    },
+    {
+      "name": "PC(LG化学)",
+      "category_id": "plastic_pc",
+      "region": "LG化学",
+      "region_kind": "brand",
+      "price": 16500.0,
+      "time_ms": 1798214400000,
+      "source_detail": "上游原料价（参考）"
+    },
+    {
+      "name": "POM(日本宝理)",
+      "category_id": "plastic_abs",
+      "region": "日本宝理",
+      "region_kind": "geo",
+      "price": 26000.0,
+      "time_ms": 1798214400000,
+      "source_detail": "上游原料价（参考）"
+    },
+    {
+      "name": "PP(上海石化)",
+      "category_id": "plastic_pp",
+      "region": "上海石化",
+      "region_kind": "brand",
+      "price": 13500.0,
+      "time_ms": 1798214400000,
+      "source_detail": "上游原料价（参考）"
+    },
+    {
+      "name": "PP(扬子石化)",
+      "category_id": "plastic_pp",
+      "region": "扬子石化",
+      "region_kind": "brand",
+      "price": 12000.0,
+      "time_ms": 1798214400000,
+      "source_detail": "上游原料价（参考）"
+    },
+    {
+      "name": "碱式聚合氯化铝(顺之邦)",
+      "category_id": "metal_aluminum",
+      "region": "顺之邦",
+      "region_kind": "geo",
+      "price": 900.0,
+      "time_ms": 1798214400000,
+      "source_detail": "上游原料价（参考）"
+    },
     {
       "name": "聚丙烯酰胺(汇海)",
       "category_id": "plastic_pp",
@@ -649,6 +739,15 @@
       "region": "国产",
       "region_kind": "brand",
       "price": 9500.0,
+      "time_ms": 1798214400000,
+      "source_detail": "上游原料价（参考）"
+    },
+    {
+      "name": "聚丙烯酰胺(河南)",
+      "category_id": "plastic_pp",
+      "region": "河南",
+      "region_kind": "geo",
+      "price": 7800.0,
       "time_ms": 1798214400000,
       "source_detail": "上游原料价（参考）"
     },
@@ -743,24 +842,6 @@
       "source_detail": "上游原料价（参考）"
     },
     {
-      "name": "ABS(镇江奇美)",
-      "category_id": "plastic_abs",
-      "region": "镇江奇美",
-      "region_kind": "brand",
-      "price": 21000.0,
-      "time_ms": 1798128000000,
-      "source_detail": "上游原料价（参考）"
-    },
-    {
-      "name": "ABS(台湾奇美)",
-      "category_id": "plastic_abs",
-      "region": "台湾奇美",
-      "region_kind": "brand",
-      "price": 14500.0,
-      "time_ms": 1798128000000,
-      "source_detail": "上游原料价（参考）"
-    },
-    {
       "name": "EPS(-)",
       "category_id": "plastic_ps",
       "region": "-",
@@ -775,15 +856,6 @@
       "region": "-",
       "region_kind": "unknown",
       "price": 10650.0,
-      "time_ms": 1798128000000,
-      "source_detail": "上游原料价（参考）"
-    },
-    {
-      "name": "EVA(美国杜邦)",
-      "category_id": "plastic_pe",
-      "region": "美国杜邦",
-      "region_kind": "brand",
-      "price": 19000.0,
       "time_ms": 1798128000000,
       "source_detail": "上游原料价（参考）"
     },
@@ -806,15 +878,6 @@
       "source_detail": "上游原料价（参考）"
     },
     {
-      "name": "LDPE(上海石化)",
-      "category_id": "plastic_pe",
-      "region": "上海石化",
-      "region_kind": "brand",
-      "price": 12500.0,
-      "time_ms": 1798128000000,
-      "source_detail": "上游原料价（参考）"
-    },
-    {
       "name": "LLDPE(-)",
       "category_id": "plastic_pe",
       "region": "-",
@@ -824,29 +887,11 @@
       "source_detail": "上游原料价（参考）"
     },
     {
-      "name": "PA6(德国巴斯夫)",
-      "category_id": "plastic_abs",
-      "region": "德国巴斯夫",
-      "region_kind": "brand",
-      "price": 20400.0,
-      "time_ms": 1798128000000,
-      "source_detail": "上游原料价（参考）"
-    },
-    {
       "name": "PC(-)",
       "category_id": "plastic_pc",
       "region": "-",
       "region_kind": "unknown",
       "price": 13453.33,
-      "time_ms": 1798128000000,
-      "source_detail": "上游原料价（参考）"
-    },
-    {
-      "name": "PC(LG化学)",
-      "category_id": "plastic_pc",
-      "region": "LG化学",
-      "region_kind": "brand",
-      "price": 16500.0,
       "time_ms": 1798128000000,
       "source_detail": "上游原料价（参考）"
     },
@@ -896,15 +941,6 @@
       "source_detail": "上游原料价（参考）"
     },
     {
-      "name": "POM(日本宝理)",
-      "category_id": "plastic_abs",
-      "region": "日本宝理",
-      "region_kind": "geo",
-      "price": 26000.0,
-      "time_ms": 1798128000000,
-      "source_detail": "上游原料价（参考）"
-    },
-    {
       "name": "PP(-)",
       "category_id": "plastic_pp",
       "region": "-",
@@ -946,24 +982,6 @@
       "region": "-",
       "region_kind": "unknown",
       "price": 10696.67,
-      "time_ms": 1798128000000,
-      "source_detail": "上游原料价（参考）"
-    },
-    {
-      "name": "PP(上海石化)",
-      "category_id": "plastic_pp",
-      "region": "上海石化",
-      "region_kind": "brand",
-      "price": 13500.0,
-      "time_ms": 1798128000000,
-      "source_detail": "上游原料价（参考）"
-    },
-    {
-      "name": "PP(扬子石化)",
-      "category_id": "plastic_pp",
-      "region": "扬子石化",
-      "region_kind": "brand",
-      "price": 12000.0,
       "time_ms": 1798128000000,
       "source_detail": "上游原料价（参考）"
     },
@@ -1175,15 +1193,6 @@
       "source_detail": "上游原料价（参考）"
     },
     {
-      "name": "碱式聚合氯化铝(顺之邦)",
-      "category_id": "metal_aluminum",
-      "region": "顺之邦",
-      "region_kind": "geo",
-      "price": 950.0,
-      "time_ms": 1798128000000,
-      "source_detail": "上游原料价（参考）"
-    },
-    {
       "name": "焦磷酸铜(丰化)",
       "category_id": "metal_copper",
       "region": "丰化",
@@ -1243,15 +1252,6 @@
       "region": "河南",
       "region_kind": "geo",
       "price": 5500.0,
-      "time_ms": 1798128000000,
-      "source_detail": "上游原料价（参考）"
-    },
-    {
-      "name": "聚丙烯酰胺(河南)",
-      "category_id": "plastic_pp",
-      "region": "河南",
-      "region_kind": "geo",
-      "price": 7800.0,
       "time_ms": 1798128000000,
       "source_detail": "上游原料价（参考）"
     },
@@ -1881,7 +1881,7 @@
     {
       "website_name": "ZZ91再生网-报价行情动态",
       "status": "success",
-      "items_scraped": 115,
+      "items_scraped": 120,
       "error_msg": ""
     },
     {
